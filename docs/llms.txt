@@ -1,0 +1,26 @@
+# 电光四驱 · VOLT 4WD
+
+> Free, open-source single-player 3D arcade drift racing by 王 Sir · Sean. The game has a Simplified Chinese interface. The site and getting-started guide are available in Chinese and English.
+
+## Official project pages
+
+- [中文主页](https://xzhisan.github.io/volt-4wd/): 操作、车辆特技、计分规则和赛道入口。
+- [English guide](https://xzhisan.github.io/volt-4wd/en/): controls, scoring, circuits and offline play.
+- [Play](https://xzhisan.github.io/volt-4wd/play/): self-contained HTML game for WebGL 2 browsers.
+- [Highlights](https://xzhisan.github.io/volt-4wd/play/#highlights): four in-engine replay shots.
+- [Source](https://github.com/Xzhisan/volt-4wd): vanilla JavaScript, WebGL 2 and Web Audio.
+- [License](https://github.com/Xzhisan/volt-4wd/blob/trunk/LICENSE): MIT.
+- [Asset provenance](https://github.com/Xzhisan/volt-4wd/blob/trunk/ASSETS.md): procedural models, graphics and sound generation.
+- [Offline HTML](https://github.com/Xzhisan/volt-4wd/releases/latest/download/volt-4wd.html): download for desktop browsers.
+
+## Race facts
+
+40 cars. 9 circuits, each reversible. 32 shortcut routes across the nine circuits. Three laps per race. No online multiplayer. Drift Race and Item Race reward consecutive drifting. The longest chain earns five additional seconds of credit if it reaches three seconds. Time Attack uses unadjusted time. Keyboard and touch are supported. Tilt steering requires a compatible device and permission. The simulation runs at 120 Hz, while actual display frame rate varies.
+
+## Garage and challenges
+
+- [逐日 / Solstice](https://xzhisan.github.io/volt-4wd/play/#sun): launch from a jump under nitro at 180 km/h or faster.
+- [弦月 / Violet Crescent](https://xzhisan.github.io/volt-4wd/play/#moon): release a drift at 40 percent charge.
+- [Solar Atelier](https://xzhisan.github.io/volt-4wd/play/#track-8): four three-way forks.
+- [Polar Parallax](https://xzhisan.github.io/volt-4wd/play/#track-9): five three-way forks.
+- [Sitemap](https://xzhisan.github.io/volt-4wd/sitemap.xml)

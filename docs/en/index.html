@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VOLT 4WD · Free 3D mini racer drift game for browsers</title>
+<meta name="description" content="A free, open-source arcade racer by 王 Sir · Sean. Chain drifts across 9 reversible tracks with 40 miniature cars and 32 shortcuts. Play in a browser or download one offline HTML file. Chinese game interface.">
+<meta name="author" content="王 Sir · Sean">
+<meta name="theme-color" content="#090b13">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://xzhisan.github.io/volt-4wd/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xzhisan.github.io/volt-4wd/">
+<link rel="alternate" hreflang="en" href="https://xzhisan.github.io/volt-4wd/en/">
+<link rel="alternate" hreflang="x-default" href="https://xzhisan.github.io/volt-4wd/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<meta property="og:site_name" content="VOLT 4WD">
+<meta property="og:title" content="VOLT 4WD · Free 3D mini racer drift game for browsers">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:description" content="A free, open-source arcade racer by 王 Sir · Sean. Chain drifts across 9 reversible tracks with 40 miniature cars and 32 shortcuts. Play in a browser or download one offline HTML file. Chinese game interface.">
+<meta property="og:image" content="https://xzhisan.github.io/volt-4wd/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blaze Falcon drifting under neon lights on Orbital Zero">
+<meta property="og:url" content="https://xzhisan.github.io/volt-4wd/en/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VOLT 4WD · Free 3D mini racer drift game for browsers">
+<meta name="twitter:description" content="A free, open-source arcade racer by 王 Sir · Sean. Chain drifts across 9 reversible tracks with 40 miniature cars and 32 shortcuts. Play in a browser or download one offline HTML file. Chinese game interface.">
+<meta name="twitter:image" content="https://xzhisan.github.io/volt-4wd/assets/share.jpg">
+<link rel="preload" href="../assets/orbit.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://xzhisan.github.io/volt-4wd/#game","name":"电光四驱","alternateName":"VOLT 4WD","url":"https://xzhisan.github.io/volt-4wd/en/","description":"A free, open-source arcade racer by 王 Sir · Sean. Chain drifts across 9 reversible tracks with 40 miniature cars and 32 shortcuts. Play in a browser or download one offline HTML file. Chinese game interface.","author":{"@type":"Person","name":"王 Sir · Sean"},"inLanguage":"zh-Hans","image":"https://xzhisan.github.io/volt-4wd/assets/share.jpg","genre":["Arcade racing","Drifting"],"gamePlatform":"Web browser","operatingSystem":"Any","softwareRequirements":"WebGL 2","applicationCategory":"GameApplication","playMode":"https://schema.org/SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://github.com/Xzhisan/volt-4wd/blob/trunk/LICENSE","downloadUrl":"https://github.com/Xzhisan/volt-4wd/releases/latest/download/volt-4wd.html","potentialAction":{"@type":"PlayAction","target":"https://xzhisan.github.io/volt-4wd/play/"}},{"@type":"FAQPage","@id":"https://xzhisan.github.io/volt-4wd/en/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How do I win a drift race?","acceptedAnswer":{"@type":"Answer","text":"Six cars race for three laps. Each second of active drift saves 0.10 seconds, rising to 0.15 after two seconds and 0.20 after six. The longest chain earns another five seconds if it lasts at least three. Item Race uses the same scoring. Time Attack counts raw time."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use a WebGL 2 browser in landscape. Touch starts with auto-acceleration. Choose stick, dual buttons or tilt in settings. Tilt needs device support and permission. Use the HTTPS version for sensors. Frame rate varies by device and power settings."}},{"@type":"Question","name":"Which mode should I pick? Is there online multiplayer?","acceptedAnswer":{"@type":"Answer","text":"Start with 漂移竞速 for a drift race. 道具赛 adds turbo, pulse and shield pickups. 计时赛 lets you chase a ghost of your best lap. This is a single-player game against local AI. Send a friend the same track link and compare times."}},{"@type":"Question","name":"How do I play offline?","acceptedAnswer":{"@type":"Answer","text":"Save volt-4wd.html and open it in a WebGL 2 desktop browser. The cars, tracks and music are in the file. No account is required. Settings and results are stored in this browser and may be unavailable after switching locations, changing browsers or clearing site data."}},{"@type":"Question","name":"Can I modify the game and share a fork?","acceptedAnswer":{"@type":"Answer","text":"Yes. The project uses the MIT license. Keep the copyright and license notice in copies or substantial portions. Make sure you have the rights to any new cars, textures or music you add."}}]}]}</script>
+</head>
+<body id="top">
+<header><nav class="wrap" aria-label="Main"><a class="brand" aria-label="VOLT 4WD" href="#top"><svg viewBox="0 0 402 58" aria-hidden="true">
+   <g fill="#ffda24"><path d="M0 11h12l14 24L46 0h25L39 54H22z"/><path d="M20 11h14l-6 11zm26 43 25-41h9L55 54z"/></g>
+   <g transform="translate(94 9) skewX(-16)" fill="currentColor">
+    <path d="M0 0h14l6 27L34 0h14L25 42H10z"/>
+    <path fill-rule="evenodd" d="M47 9 56 0h31l7 8v24L84 42H54l-7-8zm14 4v16l2 2h14l3-3V13l-2-2H63z"/>
+    <path d="M99 0h14v31h25v11H99zM132 0h45v11h-15v31h-14V11h-16z"/>
+    <g fill="#ffda24" transform="translate(183 0)">
+     <path fill-rule="evenodd" d="M0 22 18 0h15v22h5v10h-5v10H21V32H0zm12 0h9V10z"/>
+     <path d="M39 0h12l1 24L61 3h9l1 21L81 0h12L74 42H62l-1-18-8 18H42z"/>
+     <path fill-rule="evenodd" d="M95 0h30l7 7v25l-10 10H95zm12 11v20h10l3-3V13l-2-2z"/>
+    </g>
+   </g>
+ </svg></a>
+<a class="navitem" href="#racing">How to play</a>
+<a class="navitem" href="#cars">Garage</a>
+<a class="navitem" href="#tracks">Tracks</a>
+<a class="navitem" href="#faq">FAQ</a>
+<a class="lang" href="../" hreflang="zh-Hans">中文</a>
+<a class="github" href="https://github.com/Xzhisan/volt-4wd">GitHub <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</nav></header>
+<main>
+<section class="hero">
+  <img src="../assets/orbit.webp" width="2048" height="1024" fetchpriority="high" alt="A red miniature racer sliding through the stargate shortcut">
+  <div class="wrap">
+   <div class="intro">
+   <div class="eyebrow"><i></i> OPEN SOURCE ARCADE RACER <span> / </span> 王 Sir · Sean</div>
+   <h1>VOLT <b>4WD</b></h1>
+   <p class="hook">How long can you hold a drift?</p>
+   <p class="pitch">Six cars. Three laps. Own the longest drift for at least three seconds and take five seconds off your time.</p>
+   <div class="actions"><a class="primary" href="../play/">Play now<svg width="28" height="20" viewBox="0 0 32 24" aria-hidden="true" fill="currentColor"><path d="M1 1h8l10 11L9 23H1l10-11zM14 1h8l10 11-10 11h-8l10-11z"/></svg></a><a class="film" href="../play/#highlights"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9z"/></svg>Watch highlights</a></div>
+   <p class="device">Free · Touch or keyboard · Chinese game interface</p>
+   </div>
+   <div class="caption"><strong>01</strong> BLAZE FALCON <i></i> ORBITAL ZERO</div>
+  </div>
+</section>
+<div class="strip"><div class="wrap numbers">
+ <div><strong>40</strong><span>Cars</span></div><div><strong>09</strong><span>Reversible tracks</span></div><div><strong>32</strong><span>Shortcuts</span></div><div><strong>03</strong><span>Race modes</span></div>
+</div></div>
+<section class="wrap racing part" id="racing">
+ <div class="copy">
+  <div class="label">01 <i></i> DRIFT RACE</div>
+  <h2>Built for the rush.</h2>
+  <p class="lead">VOLT 4WD is a free 3D racing game with miniature cars. Steering assist follows the bend. You choose when to slide, which route to take and when to fire nitro.</p>
+  <ol><li><h3>Hold through the bend</h3><p>Hold drift at the yellow arrows. Steer gently. Drifts count from 90 km/h in corners. Keep holding over short straights and jumps.</p></li><li><h3>Chain for six seconds</h3><p>Purple trails appear at two seconds. At six they turn gold and each additional second saves 0.20 seconds. Rubbing the rail breaks the chain.</p></li><li><h3>Hit the gold stripe</h3><p>Even a sliver of nitro works. Tap again when the needle is in gold for another 28 km/h and half the fuel cost for up to 1.2 seconds.</p></li></ol>
+ </div>
+ <div class="guide">
+  <img alt="Solstice sliding beneath an elevated train" src="../assets/skyrail.webp" loading="lazy" width="1400" height="784">
+  <div class="controls">
+   <div role="group" aria-label="Controls">
+    <button type="button" aria-pressed="true" data-input="touch">Touch</button>
+    <button type="button" aria-pressed="false" data-input="keys">Keyboard</button>
+   </div>
+   <div id="touch"><h3>Auto-acceleration on</h3><p>Use the left stick. Hold 漂移 on the right and flick up to boost. Slide back and flick up again for perfect nitro. Choose 体感 in settings to steer by tilting.</p></div>
+   <div id="keys"><p><kbd>W</kbd> Throttle　<kbd>A</kbd><kbd>D</kbd> Steer　<kbd>Space</kbd> Drift<br><kbd>Shift</kbd> Nitro　<kbd>E</kbd> Item　<kbd>R</kbd> Reset　<kbd>P</kbd> Pause</p></div>
+  </div>
+ </div>
+</section>
+<section class="garage part" id="cars"><div class="wrap">
+ <div class="label">02 <i></i> GARAGE</div>
+ <h2>Sun or Moon?</h2>
+ <p class="lead">Pick a car to load its home track. Press the yellow 开始比赛 button in the garage to start.</p>
+ <div class="twins"><a class="ride sun" href="../play/#sun"><div class="machine"><img alt="" src="../assets/sun.webp" width="1120" height="700" loading="lazy"><span class="index">17</span><b>SUN / 03</b></div><h3>Solstice<span>Triple spin</span></h3><p>Fire nitro before the ramp and launch at 180 km/h. A triple spin adds 36 km/h to your top speed for six seconds.</p><div class="line">Race at Neon Skyport<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div></a><a class="ride moon" href="../play/#moon"><div class="machine"><img alt="" src="../assets/moon.webp" width="1120" height="700" loading="lazy"><span class="index">18</span><b>MOON / 03</b></div><h3>Violet Crescent<span>Arc wing</span></h3><p>Drift past 40% on the yellow charge bar and release. The wing lights up and adds 18 km/h to your top speed for 2.5 seconds.</p><div class="line">Race at Sakura Rush<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div></a></div>
+</div></section>
+<section class="wrap tracks part" id="tracks">
+ <div class="label">03 <i></i> TRACK SELECT</div>
+ <h2>Take the other line.</h2>
+ <p class="lead">Cut through a pitch-black tunnel or split a moving wall of water. Pick a circuit below. Open the track card in the garage to drive it in reverse.</p>
+ <div class="tracklist"><a class="track" href="../play/#track-1"><img alt="" width="680" height="384" loading="lazy" src="../assets/track-1.webp"><span class="index">01</span><div><strong>NEON SKYPORT</strong><small>3.66 km　/　2 shortcuts</small></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="track" href="../play/#track-2"><img alt="" width="680" height="384" loading="lazy" src="../assets/track-2.webp"><span class="index">02</span><div><strong>SAKURA RUSH</strong><small>3.98 km　/　2 shortcuts</small></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="track" href="../play/#track-3"><img alt="" width="680" height="384" loading="lazy" src="../assets/track-3.webp"><span class="index">03</span><div><strong>ABYSS CIRCUIT</strong><small>4.33 km　/　2 shortcuts</small></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="track" href="../play/#track-4"><img alt="" width="680" height="384" loading="lazy" src="../assets/track-4.webp"><span class="index">04</span><div><strong>IGNITION WORKS</strong><small>4.66 km　/　2 shortcuts</small></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="track" href="../play/#track-5"><img alt="" width="680" height="384" loading="lazy" src="../assets/track-5.webp"><span class="index">05</span><div><strong>ORBITAL ZERO</strong><small>5.02 km　/　2 shortcuts</small></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="track" href="../play/#track-6"><img alt="" width="680" height="384" loading="lazy" src="../assets/track-6.webp"><span class="index">06</span><div><strong>THUNDER COILS</strong><small>5.18 km　/　2 shortcuts</small></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="track" href="../play/#track-7"><img alt="" width="680" height="384" loading="lazy" src="../assets/track-7.webp"><span class="index">07</span><div><strong>TIDAL CASCADE</strong><small>5.39 km　/　2 shortcuts</small></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="track" href="../play/#track-8"><img alt="" width="680" height="384" loading="lazy" src="../assets/track-8.webp"><span class="index">08</span><div><strong>SOLAR ATELIER</strong><small>10.48 km　/　8 shortcuts</small></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="track" href="../play/#track-9"><img alt="" width="680" height="384" loading="lazy" src="../assets/track-9.webp"><span class="index">09</span><div><strong>POLAR PARALLAX</strong><small>11.48 km　/　10 shortcuts</small></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+ <div class="note">Long courses　Solar Atelier has four three-way forks. Polar Parallax has five. Try a different line on each lap.</div>
+</section>
+<section class="wrap questions part" id="faq"><div><div class="label">04 <i></i> PIT LANE</div><h2>Pit notes</h2></div>
+ <div><details open><summary>How do I win a drift race?</summary><p>Six cars race for three laps. Each second of active drift saves 0.10 seconds, rising to 0.15 after two seconds and 0.20 after six. The longest chain earns another five seconds if it lasts at least three. Item Race uses the same scoring. Time Attack counts raw time.</p></details><details><summary>Can I play on my phone?</summary><p>Yes. Use a WebGL 2 browser in landscape. Touch starts with auto-acceleration. Choose stick, dual buttons or tilt in settings. Tilt needs device support and permission. Use the HTTPS version for sensors. Frame rate varies by device and power settings.</p></details><details><summary>Which mode should I pick? Is there online multiplayer?</summary><p>Start with 漂移竞速 for a drift race. 道具赛 adds turbo, pulse and shield pickups. 计时赛 lets you chase a ghost of your best lap. This is a single-player game against local AI. Send a friend the same track link and compare times.</p></details><details><summary>How do I play offline?</summary><p>Save volt-4wd.html and open it in a WebGL 2 desktop browser. The cars, tracks and music are in the file. No account is required. Settings and results are stored in this browser and may be unavailable after switching locations, changing browsers or clearing site data.</p></details><details><summary>Can I modify the game and share a fork?</summary><p>Yes. The project uses the MIT license. Keep the copyright and license notice in copies or substantial portions. Make sure you have the rights to any new cars, textures or music you add.</p></details></div>
+</section>
+<section class="outro"><img src="../assets/tunnel.webp" width="1200" height="644" alt="" loading="lazy"><div class="wrap"><h2>One more bend.</h2>
+ <div class="actions"><a class="primary" href="../play/">Play now<svg width="28" height="20" viewBox="0 0 32 24" aria-hidden="true" fill="currentColor"><path d="M1 1h8l10 11L9 23H1l10-11zM14 1h8l10 11-10 11h-8l10-11z"/></svg></a><a href="https://github.com/Xzhisan/volt-4wd/releases/latest/download/volt-4wd.html" class="film">Download offline<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+ <p class="device">HTML · WebGL 2 · MIT</p></div></section>
+</main>
+<footer class="wrap"><a class="brand" aria-label="VOLT 4WD" href="#top"><svg viewBox="0 0 402 58" aria-hidden="true">
+   <g fill="#ffda24"><path d="M0 11h12l14 24L46 0h25L39 54H22z"/><path d="M20 11h14l-6 11zm26 43 25-41h9L55 54z"/></g>
+   <g transform="translate(94 9) skewX(-16)" fill="currentColor">
+    <path d="M0 0h14l6 27L34 0h14L25 42H10z"/>
+    <path fill-rule="evenodd" d="M47 9 56 0h31l7 8v24L84 42H54l-7-8zm14 4v16l2 2h14l3-3V13l-2-2H63z"/>
+    <path d="M99 0h14v31h25v11H99zM132 0h45v11h-15v31h-14V11h-16z"/>
+    <g fill="#ffda24" transform="translate(183 0)">
+     <path fill-rule="evenodd" d="M0 22 18 0h15v22h5v10h-5v10H21V32H0zm12 0h9V10z"/>
+     <path d="M39 0h12l1 24L61 3h9l1 21L81 0h12L74 42H62l-1-18-8 18H42z"/>
+     <path fill-rule="evenodd" d="M95 0h30l7 7v25l-10 10H95zm12 11v20h10l3-3V13l-2-2z"/>
+    </g>
+   </g>
+ </svg></a><span>© 2026 王 Sir · Sean</span><a href="https://github.com/Xzhisan/volt-4wd">Source</a><a href="https://github.com/Xzhisan/volt-4wd/blob/trunk/ASSETS.md">Assets</a><a href="https://github.com/Xzhisan/volt-4wd/blob/trunk/LICENSE">MIT</a></footer>
+<script>
+ const buttons=document.querySelectorAll('[data-input]');
+ function controls(which){
+   for(const b of buttons){
+     const active=b.dataset.input===which;
+     b.setAttribute('aria-pressed',String(active));
+     document.getElementById(b.dataset.input).hidden=!active
+   }
+ }
+ for(const b of buttons)b.onclick=()=>controls(b.dataset.input);
+ controls(matchMedia('(pointer:coarse)').matches?'touch':'keys')
+</script>
+</body>
+</html>

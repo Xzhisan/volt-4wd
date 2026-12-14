@@ -1,0 +1,60 @@
+// The assembled game is a local, standalone document. No bundler or network needed.
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {Script} from 'node:vm';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+const sources=['math','geometry','gl','decor','paint','coachwork','cars','routes','scenery','islands','byways','shows','world','race','audio','scene','replay','controls','ui','finish','main'];
+const read=p=>readFileSync(p,'utf8');
+let js=sources.map(p=>read('src/'+p+'.js')).join('\n\n');
+// Trace the same physical curves as the race HUD. Keep only image-space
+// coordinates here so opening the picker on a phone creates no road meshes.
+function makePlans(){
+ return tracks.map(c=>{
+   const r=getRoute(c.id);
+   let outline='';
+   const pen=(x,y)=>{
+     const pt=round(x*2)/2+' '+round(y*2)/2;
+     if(!outline.endsWith('L'+pt))outline+=(outline?'L':'M')+pt
+   };
+   const project=traceMap({beginPath(){},lineTo:pen,closePath(){}},r,220,140,11);
+   const plan=outline+'Z';
+   const branches=r.branches.map(g=>{
+     outline='';
+     for(let s=g.start;s<g.end;s+=10)pen(...project(g.path.frames[s].p));
+     pen(...project(g.path.at(g.end).p));
+     const {name,title,color,scene,side,id,start,end,saved}=g;
+     return {name,title,color,scene,side,id,start,end,saved,path:outline,length:round(g.length)}
+   });
+   // Extreme points on a sky bridge count towards the advertised drop.
+   let low=r.low,high=r.high;
+   for(const g of r.branches)for(let s=g.start;s<g.end;s++){
+     const y=g.path.frames[s].p[1];
+     low=min(low,y);high=max(high,y)
+   }
+   return {plan,elevation:round(high-low),flights:r.flights.length,forks:r.forks.length,branches}
+ })
+}
+const studio=process.argv.includes('--studio');
+const images=studio?{}:JSON.parse(read('src/previews.json'));
+const routes=['math','routes'].map(name=>read('src/'+name+'.js')).join('\n');
+images.plans=new Script(routes+'\n('+makePlans.toString()+')()').runInNewContext();
+const previews=JSON.stringify(images);
+if(studio){
+ const jobs=JSON.parse(read('tools/shots.json'));
+ js=js.replace('requestAnimationFrame(init);',()=>'const shotList='+JSON.stringify(jobs)+';\n'+read('tools/studio.js'));
+}else{
+ const fleet=new Script(read('src/math.js')+'\n'+read('src/paint.js')+'\ncars.length').runInNewContext();
+ const count=fleet+images.plans.reduce((n,p)=>n+1+p.branches.length,0);
+ const urls=Object.entries(images).filter(([k])=>k!=='plans').map(([,v])=>v);
+ if(urls.length!==count||new Set(urls).size!==count||urls.some(u=>!/^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(u)))throw Error('Incomplete preview set');
+}
+const soundtrack=studio?[]:['daybreak','current'].map(id=>readFileSync('audio/'+id+'.m4a').toString('base64'));
+js="(()=>{'use strict';\nconst previews="+previews+";\nconst soundtrack="+JSON.stringify(soundtrack)+";\n"+js+'\n})();';
+new Script(js,{filename:'volt.js'});
+const html=read('src/layout.html')
+ .replace('<!doctype html>',()=>"<!doctype html>\n<!--\n"+read('LICENSE').trim()+"\n-->")
+ .replace('/*STYLE*/',()=>read('src/ui.css')).replace('/*GAME*/',()=>js);
+const out=studio?'studio.html':'docs/play/index.html';
+if(!studio)mkdirSync('docs/play',{recursive:true});
+writeFileSync(out,html);
+console.log(out+'  '+(Buffer.byteLength(html)/1024).toFixed(1)+' KiB');

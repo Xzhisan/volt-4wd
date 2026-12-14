@@ -1,0 +1,19 @@
+[
+ {"key":"s8","course":4,"style":"path3","s":2234,"kind":"s","car":0,"lens":{"x":1.23,"y":2.02,"z":-5.16,"fov":47,"roll":-0.146,"sx":0.345,"sy":-0.072},"n":"orbit","size":[2048,1024,1,0.934],"publish":true},
+ {"key":"t0","kind":"t","course":0,"car":16,"s":1355,"style":"pathMp","lens":{"x":-4.01,"y":2.96,"z":-4.94,"fov":40,"roll":-0.112,"sx":0.024,"sy":0.015},"n":"sun","size":[1120,700,1,0.91],"publish":true},
+ {"key":"s2","course":1,"style":"path3","s":437,"kind":"s","car":17,"lens":{"x":0.83,"y":2.41,"z":-5.36,"fov":45,"roll":-0.112,"sx":0.087,"sy":0.018},"n":"moon","size":[1120,700,1,0.91],"publish":true},
+ {"key":"s0","course":0,"style":"path3","s":645,"kind":"s","car":16,"n":"tunnel","size":[1200,644,1,0.905],"publish":true},
+ {"key":"s13","course":6,"style":"path3","s":4262,"kind":"s","car":16,"n":"cascade","size":[1200,644,1,0.905],"publish":true},
+ {"key":"t7","kind":"t","course":7,"car":16,"s":6070,"style":"pathMp","n":"temple","size":[1200,644,1,0.905],"publish":true},
+ {"key":"s1","course":0,"style":"path3","s":2836,"kind":"s","car":16,"n":"skyrail","size":[1400,784,1,0.926],"publish":true},
+ {"key":"t8","kind":"t","course":8,"car":20,"s":254,"style":"pathMp","n":"fork","size":[1200,644,1,0.905],"publish":true},
+ {"key":"t0","kind":"t","course":0,"car":16,"s":1355,"style":"pathMp","n":"track-1","size":[680,384,2,0.854],"publish":true},
+ {"key":"t1","kind":"t","course":1,"car":17,"s":1452,"style":"pathMp","n":"track-2","size":[680,384,2,0.854],"publish":true},
+ {"key":"t2","kind":"t","course":2,"car":32,"s":829,"style":"pathMp","n":"track-3","size":[680,384,2,0.854],"publish":true},
+ {"key":"t3","kind":"t","course":3,"car":16,"s":3856,"style":"pathMp","n":"track-4","size":[680,384,2,0.854],"publish":true},
+ {"key":"t4","kind":"t","course":4,"car":16,"s":2909,"style":"pathMp","n":"track-5","size":[680,384,2,0.854],"publish":true},
+ {"key":"t5","kind":"t","course":5,"car":4,"s":26,"style":"pathMp","n":"track-6","size":[680,384,2,0.854],"publish":true},
+ {"key":"t6","kind":"t","course":6,"car":16,"s":1188,"style":"pathMp","n":"track-7","size":[680,384,2,0.854],"publish":true},
+ {"key":"t7","kind":"t","course":7,"car":16,"s":6070,"style":"pathMp","n":"track-8","size":[680,384,2,0.854],"publish":true},
+ {"key":"t8","kind":"t","course":8,"car":20,"s":254,"style":"pathMp","n":"track-9","size":[680,384,2,0.854],"publish":true}
+]
