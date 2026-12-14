@@ -1,6 +1,6 @@
 # VOLT 4WD · 电光四驱
 
-[**Play now**](https://xzhisan.github.io/volt-4wd/play/) · [Four-shot demo](https://xzhisan.github.io/volt-4wd/play/#highlights) · [Download one HTML file](https://github.com/Xzhisan/volt-4wd/releases/latest/download/volt-4wd.html) · [English guide](https://xzhisan.github.io/volt-4wd/en/) · [中文](README.md)
+[**Play now**](https://xzhisan.github.io/volt-4wd/play/) · [Four-shot demo](https://xzhisan.github.io/volt-4wd/play/#highlights) · [Download one HTML file](https://github.com/Xzhisan/volt-4wd/releases/latest/download/volt-4wd.html) · [English guide](https://xzhisan.github.io/volt-4wd/en/) · [Customize a car](https://xzhisan.github.io/volt-4wd/en/customize/) · [中文](README.md)
 
 [![Blaze Falcon drifting on Orbital Zero](docs/assets/share.jpg)](https://xzhisan.github.io/volt-4wd/play/)
 
@@ -21,6 +21,10 @@ In 漂移竞速 (Drift Race) and 道具赛 (Item Race), six cars run three laps.
 Solstice can triple-spin off a ramp under nitro at 180 km/h. Violet Crescent rewards releasing a drift at 40% charge. Try a different fork every lap on [Solar Atelier](https://xzhisan.github.io/volt-4wd/play/#track-8) or [Polar Parallax](https://xzhisan.github.io/volt-4wd/play/#track-9). Watch your four highlights after the finish, or skip with `Space`.
 
 ![Cutting through a wall of water](docs/assets/cascade.webp)
+
+## Give Solstice a new look
+
+Choose one of five paint options in the garage, or edit your local source with a text editor or your own AI coding assistant. The [livery workshop](https://xzhisan.github.io/volt-4wd/en/customize/) shows how four colors change car 17, with a draggable comparison, a copyable prompt and a way to test the result. Use original or appropriately licensed assets.
 
 ## Run and build
 

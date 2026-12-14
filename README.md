@@ -1,6 +1,6 @@
 # 电光四驱 · VOLT 4WD
 
-[**立即开跑**](https://xzhisan.github.io/volt-4wd/play/)　·　[看四镜集锦](https://xzhisan.github.io/volt-4wd/play/#highlights)　·　[下载离线版](https://github.com/Xzhisan/volt-4wd/releases/latest/download/volt-4wd.html)　·　[游戏主页](https://xzhisan.github.io/volt-4wd/)　·　[English](README.en.md)
+[**立即开跑**](https://xzhisan.github.io/volt-4wd/play/)　·　[看四镜集锦](https://xzhisan.github.io/volt-4wd/play/#highlights)　·　[下载离线版](https://github.com/Xzhisan/volt-4wd/releases/latest/download/volt-4wd.html)　·　[游戏主页](https://xzhisan.github.io/volt-4wd/)　·　[本地改车](https://xzhisan.github.io/volt-4wd/customize/)　·　[English](README.en.md)
 
 [![赤焰猎隼在星环引力的霓虹弯道漂移，点击进入游戏](docs/assets/share.jpg)](https://xzhisan.github.io/volt-4wd/play/)
 
@@ -41,6 +41,10 @@
 | --- | --- |
 | [![极昼流星从霓虹天港飞出](docs/assets/sun.webp)](https://xzhisan.github.io/volt-4wd/play/#sun) | [![绯夜弦月漂过樱花弯道](docs/assets/moon.webp)](https://xzhisan.github.io/volt-4wd/play/#moon) |
 | **凌空三旋**。喷氮气，达到 180 km/h 起跳，空中连转三圈，极速提高 36 km/h，持续 6 秒。 | **弯心弧光**。弯中蓄力达到 40% 后松开漂移，尾翼展光，极速提高 18 km/h，持续 2.5 秒。 |
+
+### 小时候想要的那辆车，自己来造
+
+车库里有 5 种涂装可选。想换一身自己的颜色，可以用编辑器或自己的 AI 编程助手改本地源码。[跟着 17 号极昼流星改涂装](https://xzhisan.github.io/volt-4wd/customize/)，拖动对比原车和改色版，拿到四个色值、示例提示词和试玩步骤。改动只在自己的副本生效。请使用原创或已获相应授权的素材。
 
 ## 同一圈，换条跑法
 

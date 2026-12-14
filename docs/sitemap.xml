@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://xzhisan.github.io/volt-4wd/</loc></url>
-  <url><loc>https://xzhisan.github.io/volt-4wd/en/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://xzhisan.github.io/volt-4wd/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xzhisan.github.io/volt-4wd/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xzhisan.github.io/volt-4wd/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xzhisan.github.io/volt-4wd/" />
+  </url>
+  <url>
+    <loc>https://xzhisan.github.io/volt-4wd/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xzhisan.github.io/volt-4wd/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xzhisan.github.io/volt-4wd/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xzhisan.github.io/volt-4wd/" />
+  </url>
+  <url>
+    <loc>https://xzhisan.github.io/volt-4wd/customize/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xzhisan.github.io/volt-4wd/customize/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xzhisan.github.io/volt-4wd/en/customize/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xzhisan.github.io/volt-4wd/customize/" />
+  </url>
+  <url>
+    <loc>https://xzhisan.github.io/volt-4wd/en/customize/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xzhisan.github.io/volt-4wd/customize/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xzhisan.github.io/volt-4wd/en/customize/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xzhisan.github.io/volt-4wd/customize/" />
+  </url>
   <url><loc>https://xzhisan.github.io/volt-4wd/play/</loc></url>
 </urlset>

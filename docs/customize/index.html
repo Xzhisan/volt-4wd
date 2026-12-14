@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>怎么给四驱车换涂装？电光四驱 VOLT 4WD 本地改车与 AI 改色教程</title>
+<meta name="description" content="跟着 17 号极昼流星的实拍对照，学会在电脑上修改《电光四驱》的赛车涂装。附四个配色值、可复制给 AI 编程助手的提示词、源码下载和本地试玩步骤。">
+<meta name="author" content="王 Sir · Sean">
+<meta name="theme-color" content="#090b13">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://xzhisan.github.io/volt-4wd/customize/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xzhisan.github.io/volt-4wd/customize/" />
+<link rel="alternate" hreflang="en" href="https://xzhisan.github.io/volt-4wd/en/customize/" />
+<link rel="alternate" hreflang="x-default" href="https://xzhisan.github.io/volt-4wd/customize/" />
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<meta property="og:site_name" content="VOLT 4WD">
+<meta property="og:title" content="怎么给四驱车换涂装？电光四驱 VOLT 4WD 本地改车与 AI 改色教程">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:description" content="跟着 17 号极昼流星的实拍对照，学会在电脑上修改《电光四驱》的赛车涂装。附四个配色值、可复制给 AI 编程助手的提示词、源码下载和本地试玩步骤。">
+<meta property="og:image" content="https://xzhisan.github.io/volt-4wd/assets/solstice-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="紫色车身、薄荷绿拉线和金色导轮的 17 号极昼流星">
+<meta property="og:url" content="https://xzhisan.github.io/volt-4wd/customize/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="怎么给四驱车换涂装？电光四驱 VOLT 4WD 本地改车与 AI 改色教程">
+<meta name="twitter:description" content="跟着 17 号极昼流星的实拍对照，学会在电脑上修改《电光四驱》的赛车涂装。附四个配色值、可复制给 AI 编程助手的提示词、源码下载和本地试玩步骤。">
+<meta name="twitter:image" content="https://xzhisan.github.io/volt-4wd/assets/solstice-share.jpg">
+<meta name="twitter:image:alt" content="紫色车身、薄荷绿拉线和金色导轮的 17 号极昼流星">
+<link rel="preload" href="../assets/solstice-after.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="../site.css">
+ <link rel="stylesheet" href="../customize.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://xzhisan.github.io/volt-4wd/customize/#article","url":"https://xzhisan.github.io/volt-4wd/customize/","headline":"怎么给四驱车换涂装？电光四驱 VOLT 4WD 本地改车与 AI 改色教程","description":"跟着 17 号极昼流星的实拍对照，学会在电脑上修改《电光四驱》的赛车涂装。附四个配色值、可复制给 AI 编程助手的提示词、源码下载和本地试玩步骤。","inLanguage":"zh-Hans","author":{"@type":"Person","@id":"https://xzhisan.github.io/volt-4wd/#author","name":"王 Sir · Sean"},"image":["https://xzhisan.github.io/volt-4wd/assets/solstice-before.webp","https://xzhisan.github.io/volt-4wd/assets/solstice-after.webp"],"mainEntityOfPage":{"@id":"https://xzhisan.github.io/volt-4wd/customize/#page"},"about":{"@type":["VideoGame","WebApplication"],"@id":"https://xzhisan.github.io/volt-4wd/#game","name":"电光四驱","alternateName":"VOLT 4WD","url":"https://xzhisan.github.io/volt-4wd/"},"isAccessibleForFree":true,"license":"https://github.com/Xzhisan/volt-4wd/blob/trunk/LICENSE","citation":"https://github.com/Xzhisan/volt-4wd/blob/v1.0.0/src/paint.js#L26","mentions":{"@id":"https://xzhisan.github.io/volt-4wd/#source"}},{"@type":"BreadcrumbList","@id":"https://xzhisan.github.io/volt-4wd/customize/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"电光四驱","item":"https://xzhisan.github.io/volt-4wd/"},{"@type":"ListItem","position":2,"name":"本地改车","item":"https://xzhisan.github.io/volt-4wd/customize/"}]},{"@type":"WebPage","@id":"https://xzhisan.github.io/volt-4wd/customize/#page","name":"怎么给四驱车换涂装？电光四驱 VOLT 4WD 本地改车与 AI 改色教程","url":"https://xzhisan.github.io/volt-4wd/customize/","inLanguage":"zh-Hans","description":"跟着 17 号极昼流星的实拍对照，学会在电脑上修改《电光四驱》的赛车涂装。附四个配色值、可复制给 AI 编程助手的提示词、源码下载和本地试玩步骤。","isPartOf":{"@id":"https://xzhisan.github.io/volt-4wd/#website"},"breadcrumb":{"@id":"https://xzhisan.github.io/volt-4wd/customize/#breadcrumb"},"mainEntity":{"@id":"https://xzhisan.github.io/volt-4wd/customize/#article"}},{"@type":"WebSite","@id":"https://xzhisan.github.io/volt-4wd/#website","url":"https://xzhisan.github.io/volt-4wd/","name":"电光四驱 · VOLT 4WD","inLanguage":["zh-Hans","en"],"author":{"@type":"Person","@id":"https://xzhisan.github.io/volt-4wd/#author","name":"王 Sir · Sean"}},{"@type":"SoftwareSourceCode","@id":"https://xzhisan.github.io/volt-4wd/#source","name":"VOLT 4WD","codeRepository":"https://github.com/Xzhisan/volt-4wd","url":"https://github.com/Xzhisan/volt-4wd","programmingLanguage":"JavaScript","license":"https://github.com/Xzhisan/volt-4wd/blob/trunk/LICENSE","author":{"@type":"Person","@id":"https://xzhisan.github.io/volt-4wd/#author","name":"王 Sir · Sean"},"targetProduct":{"@id":"https://xzhisan.github.io/volt-4wd/#game"}}]}</script>
+</head>
+<body class="workshop" id="top">
+<header><nav class="wrap" aria-label="主要导航"><a class="brand" aria-label="VOLT 4WD" href="../"><svg viewBox="0 0 402 58" aria-hidden="true">
+   <g fill="#ffda24"><path d="M0 11h12l14 24L46 0h25L39 54H22z"/><path d="M20 11h14l-6 11zm26 43 25-41h9L55 54z"/></g>
+   <g transform="translate(94 9) skewX(-16)" fill="currentColor">
+    <path d="M0 0h14l6 27L34 0h14L25 42H10z"/>
+    <path fill-rule="evenodd" d="M47 9 56 0h31l7 8v24L84 42H54l-7-8zm14 4v16l2 2h14l3-3V13l-2-2H63z"/>
+    <path d="M99 0h14v31h25v11H99zM132 0h45v11h-15v31h-14V11h-16z"/>
+    <g fill="#ffda24" transform="translate(183 0)">
+     <path fill-rule="evenodd" d="M0 22 18 0h15v22h5v10h-5v10H21V32H0zm12 0h9V10z"/>
+     <path d="M39 0h12l1 24L61 3h9l1 21L81 0h12L74 42H62l-1-18-8 18H42z"/>
+     <path fill-rule="evenodd" d="M95 0h30l7 7v25l-10 10H95zm12 11v20h10l3-3V13l-2-2z"/>
+    </g>
+   </g>
+ </svg></a>
+ <a class="navitem" href="../">游戏主页</a>
+ <a class="navitem" href="../play/#sun">试玩原车</a>
+ <a class="lang" href="../en/customize/" hreflang="en">English</a>
+ <a class="github" href="https://github.com/Xzhisan/volt-4wd">GitHub <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</nav></header>
+<main class="wrap">
+ <div class="crumb"><a href="../">电光四驱</a> <span>/</span> 本地改车</div>
+ <article id="article">
+  <div class="work-hero">
+   <div>
+    <div class="label">17 <i></i> SOLSTICE</div>
+    <h1>给极昼流星<br>换身<b>新涂装。</b></h1>
+    <p class="lead">只改四个颜色值，把白橙相间的 17 号换成电光紫，配薄荷绿拉线和金色导轮。你可以自己动手，也可以把下面的提示词交给 AI 编程助手。</p>
+    <div class="actions"><a href="#steps" class="primary">开始改车<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="film" href="#prompt">看 AI 提示词</a></div>
+    <p class="device">王 Sir · Sean　/　VOLT 4WD v1.0.0</p>
+   </div>
+   <figure class="compare">
+    <div class="frames">
+     <img width="1120" height="616" src="../assets/solstice-after.webp" fetchpriority="high" alt="紫色车身、薄荷绿拉线和金色导轮的 17 号极昼流星">
+     <img width="1120" height="616" class="original" src="../assets/solstice-before.webp" alt="改色前的 17 号极昼流星，白色车身和橙色导轮">
+     <input type="range" min="0" max="100" value="43" aria-label="拖动查看改色前后" hidden>
+     <i aria-hidden="true"></i>
+    </div>
+    <figcaption><button type="button" data-split="100" hidden>原色</button><span>同一机位 · 游戏引擎实拍</span><button type="button" data-split="0" hidden>改色</button></figcaption>
+   </figure>
+  </div>
+  <div class="swatches"><div><i style="--old:#f5fff7;--paint:#842dff"></i><span>车身主色</span><code>0x842dff</code></div><div><i style="--old:#00787f;--paint:#180f39"></i><span>车身辅色</span><code>0x180f39</code></div><div><i style="--old:#ff620a;--paint:#43ffd2"></i><span>拉线</span><code>0x43ffd2</code></div><div><i style="--old:#ff821b;--paint:#ffad19"></i><span>金属件</span><code>0xffad19</code></div></div>
+
+  <div class="steps" id="steps">
+   <section>
+    <div class="label">01 <i></i> SOURCE</div>
+    <div>
+     <h2>把源码放到电脑上</h2>
+     <p>下载并解压项目源码，用编辑器打开包含 build.mjs 的文件夹。准备好 Node.js 24，无需安装 npm 依赖。单文件离线版适合直接玩，这次要用 ZIP 里的源码。</p>
+     <a class="line" href="https://github.com/Xzhisan/volt-4wd/archive/refs/tags/v1.0.0.zip">下载 v1.0.0 源码 ZIP<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+   </section>
+   <section>
+    <div class="label">02 <i></i> PAINT</div>
+    <div>
+     <h2>找到 SOLSTICE，换掉四个色值</h2>
+     <p>在 <a href="https://github.com/Xzhisan/volt-4wd/blob/v1.0.0/src/paint.js#L26">src/paint.js</a> 里搜索 SOLSTICE。车名后依次是主色、辅色、拉线、金属件。只替换下面这段，保留后面的车型和性能参数。</p>
+     <div class="values"><div><span>原色</span><code>0xf5fff7,0x00787f,0xff620a,0xff821b</code></div><div><span>改色</span><code>0x842dff,0x180f39,0x43ffd2,0xffad19</code></div></div>
+     <aside class="prompt" id="prompt">
+      <h3>或者，把这段话交给你的 AI 编程助手</h3>
+      <p id="request">在我这份 VOLT 4WD 本地源码的 src/paint.js 中，找到 17 号极昼流星（SOLSTICE）。只把这一行车名后的四个颜色值依次换成 0x842dff,0x180f39,0x43ffd2,0xffad19。保留车型、性能、其他赛车和预设涂装。运行 node build.mjs 和 node checks.mjs，列出改动和检查结果，告诉我怎样在本机查看新车。</p>
+      <div class="copy-row"><button type="button" id="copy" hidden>复制提示词</button><span role="status"></span></div>
+     </aside>
+    </div>
+   </section>
+   <section>
+    <div class="label">03 <i></i> TEST RUN</div>
+    <div>
+     <h2>重新构建，开进赛道</h2>
+     <p>保存后，在源码文件夹的终端里依次运行以下两条命令。第一条生成游戏，第二条检查赛道、比赛和计分逻辑。</p>
+     <pre><code>node build.mjs
+node checks.mjs</code></pre>
+     <p>用支持 WebGL 2 的电脑浏览器打开本地 <code>docs/play/index.html</code>。选 17 号「极昼流星」，点第一种「经典」涂装。确认 3D 车身变紫，点「开始比赛」，看看车尾在弯里是什么样。</p>
+     <details><summary>为什么选车小图还是白色？</summary><p>车库小图来自预先拍好的 src/previews.json。构建会更新实时 3D 模型，小图需要另拍。想同步图鉴，可以按 <a href="https://github.com/Xzhisan/volt-4wd/blob/v1.0.0/CONTRIBUTING.md">贡献指南</a>里的步骤运行 node build.mjs --studio。</p></details>
+     <details><summary>怎么恢复原色？还能改哪里？</summary><p>把四个色值换回上面的原色，保存后重跑构建即可。想继续改车壳和尾翼，看 <a href="https://github.com/Xzhisan/volt-4wd/blob/v1.0.0/src/cars.js">cars.js</a>，想改贴花看 <a href="https://github.com/Xzhisan/volt-4wd/blob/v1.0.0/src/coachwork.js">coachwork.js</a>，想改行驶特效看 <a href="https://github.com/Xzhisan/volt-4wd/blob/v1.0.0/src/scene.js">scene.js</a>。</p></details>
+    </div>
+   </section>
+  </div>
+ </article>
+ <aside class="rights">
+  <p>《电光四驱》为独立原创游戏。示例使用本项目的原创赛车，改动只在自己的副本里生效。制作或分享新涂装时，请使用原创或已获相应授权的素材。</p>
+  <a class="line" href="../play/#sun">试玩原版极昼流星<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+ </aside>
+</main>
+<footer class="wrap"><a class="brand" aria-label="VOLT 4WD" href="../"><svg viewBox="0 0 402 58" aria-hidden="true">
+   <g fill="#ffda24"><path d="M0 11h12l14 24L46 0h25L39 54H22z"/><path d="M20 11h14l-6 11zm26 43 25-41h9L55 54z"/></g>
+   <g transform="translate(94 9) skewX(-16)" fill="currentColor">
+    <path d="M0 0h14l6 27L34 0h14L25 42H10z"/>
+    <path fill-rule="evenodd" d="M47 9 56 0h31l7 8v24L84 42H54l-7-8zm14 4v16l2 2h14l3-3V13l-2-2H63z"/>
+    <path d="M99 0h14v31h25v11H99zM132 0h45v11h-15v31h-14V11h-16z"/>
+    <g fill="#ffda24" transform="translate(183 0)">
+     <path fill-rule="evenodd" d="M0 22 18 0h15v22h5v10h-5v10H21V32H0zm12 0h9V10z"/>
+     <path d="M39 0h12l1 24L61 3h9l1 21L81 0h12L74 42H62l-1-18-8 18H42z"/>
+     <path fill-rule="evenodd" d="M95 0h30l7 7v25l-10 10H95zm12 11v20h10l3-3V13l-2-2z"/>
+    </g>
+   </g>
+ </svg></a><span>© 2026 王 Sir · Sean</span><a href="https://github.com/Xzhisan/volt-4wd">源代码</a><a href="https://github.com/Xzhisan/volt-4wd/blob/trunk/ASSETS.md">素材说明</a><a href="../llms.txt">项目资料</a><a href="https://github.com/Xzhisan/volt-4wd/blob/trunk/LICENSE">MIT</a></footer>
+<script>
+ const box=document.querySelector('.compare'),slider=box.querySelector('input');
+ const draw=()=>{
+   box.style.setProperty('--split',slider.value+'%');
+   box.classList.toggle('single',slider.value==='0'||slider.value==='100');
+   slider.setAttribute('aria-valuetext','原色 '+slider.value+'%, 改色 '+(100-slider.value)+'%')
+ };
+ slider.oninput=draw;
+ for(const button of box.querySelectorAll('[data-split]')){
+   button.hidden=false;
+   button.onclick=()=>{slider.value=button.dataset.split;draw()}
+ }
+ box.classList.add('interactive');
+ box.querySelector('figcaption span').textContent='拖动对比 · 游戏实拍';
+ slider.hidden=false;
+ draw();
+ const copy=document.getElementById('copy');
+ copy.hidden=false;
+ copy.onclick=async()=>{
+   const passage=document.getElementById('request'),message=copy.nextElementSibling;
+   try{
+    await navigator.clipboard.writeText(passage.textContent);
+    message.textContent='已复制'
+   }catch{
+    const selection=window.getSelection(),range=document.createRange();
+    range.selectNodeContents(passage);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    message.textContent='文字已选中，请手动复制'
+   }
+ }
+</script>
+</body>
+</html>

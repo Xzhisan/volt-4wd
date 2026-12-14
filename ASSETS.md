@@ -12,6 +12,7 @@
 | 标识与图标 | [layout.html](src/layout.html) 中的 SVG、[tools/site.mjs](tools/site.mjs) 生成的站点图标。排版调用设备已有字体，没有打包字体文件。 |
 | 81 张车库和赛道卡片 | 由游戏 WebGL 渲染器生成。[镜头参数](tools/shots.json) 和 [拍摄工具](tools/studio.js) 随源码分发。不同 GPU、浏览器和系统字体可能产生不同像素。 |
 | [主页截图与封面](docs/assets) | 使用[这些镜头](tools/press-shots.json)在游戏内取景，部分采用特写机位、隐藏界面。分享图以星环引力的画面叠加网页标题和署名。 |
+| [本地改车教程](https://xzhisan.github.io/volt-4wd/customize/) | 以 v1.0.0 的极昼流星为底车，仅替换教程中的四个色值。两张对比图均由 `tools/studio.js` 渲染，取景参数为 `car: 16, angle: 0.92, alt: 0.437, zoom: 1.055`，输出 1120 × 616。教程分享图使用同一辆改色车另取角度。 |
 
 ## 声音
 
@@ -23,6 +24,6 @@
 
 ## English
 
-The [MIT license](LICENSE) applies to this repository's code, project-created visual assets, soundtrack, documentation and screenshots. The project was built with coding-assistant support. Procedural meshes, Canvas graphics and shaders produce the cars and environments. The gallery and press images are engine renders. The two AAC files are synthesized from the included note data and signal generators, with no input samples. FFmpeg and system fonts are not bundled.
+The [MIT license](LICENSE) applies to this repository's code, project-created visual assets, soundtrack, documentation and screenshots. The project was built with coding-assistant support. Procedural meshes, Canvas graphics and shaders produce the cars and environments. The gallery and press images are engine renders. The [workshop](https://xzhisan.github.io/volt-4wd/en/customize/) shows the same v1.0.0 Solstice model from the same camera with four color values changed. The two AAC files are synthesized from the included note data and signal generators, with no input samples. FFmpeg and system fonts are not bundled.
 
 Keep the copyright and license notice with copies or substantial portions. No license to third-party brands or designs is granted. Document the origin and rights for assets you add.

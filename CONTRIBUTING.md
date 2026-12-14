@@ -17,7 +17,7 @@ node tools/check.mjs
 - 车库或车壳改动请跑 `node checks-models.mjs`。它分别构建展示、追尾和对手模型，并检查底盘和取景边界。
 - 动态与 HUD 改动请跑 `node checks-motion.mjs`、`node checks-hud.mjs` 和 `node checks-replay.mjs`。
 - 场地和渲染改动请跑 `node checks-grounds.mjs`、`node checks-trackside.mjs`、`node checks-visibility.mjs` 和 `node checks-packed.mjs`。
-- 修改网页文案请编辑 `tools/site.mjs` 再运行 `node tools/site.mjs`。样式在 `docs/site.css`。站点从 `trunk` 的 `docs/` 提供，分叉后请更新页面和分享链接中的站点地址及仓库名。
+- 修改主页和项目资料请编辑 `tools/site.mjs`，改车教程在 `tools/customize.mjs`。执行 `node tools/site.mjs` 重新生成中英文页面、站点地图与 `docs/llms.txt`，再用 `node tools/check.mjs --release` 检查。样式在 `docs/site.css` 和 `docs/customize.css`。站点从 `trunk` 的 `docs/` 提供，分叉后请更新页面和分享链接中的站点地址及仓库名。
 
 ## 重拍图鉴与生成配乐
 
@@ -35,6 +35,6 @@ node tools/check.mjs
 
 ## English
 
-Run `node build.mjs`, then `node tools/check.mjs` for the complete regression suite. Open `docs/play/index.html` to test on desktop and touch. Use `node build.mjs --studio` to generate the optional local gallery tool, and `node tools/site.mjs` after editing site copy. The optional music renderer `node tools/score.mjs` requires FFmpeg with AAC encoding.
+Run `node build.mjs`, then `node tools/check.mjs` for the complete regression suite. Open `docs/play/index.html` to test on desktop and touch. Use `node build.mjs --studio` to generate the optional local gallery tool, and `node tools/site.mjs` after editing the home pages or workshop in `tools/site.mjs` and `tools/customize.mjs`. This also rebuilds the sitemap and project reference. Run `node tools/check.mjs --release` to check the generated files. The optional music renderer `node tools/score.mjs` requires FFmpeg with AAC encoding.
 
 Please include the circuit, direction, car, input method and steps to reproduce. Include device and browser details for frame-rate reports. Keep contributions focused, document the rights to any new assets and include rebuilt output when it changes. Contributions use the project MIT license.
