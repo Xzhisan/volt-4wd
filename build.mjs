@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
-const sources=['math','geometry','gl','decor','paint','coachwork','cars','routes','scenery','islands','byways','shows','world','race','audio','scene','replay','controls','ui','finish','main'];
+const sources=['math','geometry','gl','decor','paint','coachwork','cars','routes','scenery','islands','byways','shows','world','race','audio','scene','replay','controls','stats','ui','finish','main'];
 const read=p=>readFileSync(p,'utf8');
 let js=sources.map(p=>read('src/'+p+'.js')).join('\n\n');
 // Trace the same physical curves as the race HUD. Keep only image-space

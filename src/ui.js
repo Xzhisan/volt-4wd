@@ -123,6 +123,17 @@ function openModes(){
  modal('modes','比赛模式','RACE MODE','<div class="modeGrid">'+modes.map((c,i)=>
   `<button class="modeCard ${i===opt.mode?'active':''}" data-act="mode" data-id="${i}">${icon(c.icon)}<strong>${c.name}</strong><p>${c.desc}</p>${opt.mode===i?ok:''}</button>`).join('')+'</div>','mid')
 }
+function statsRow(){
+ if(!playStats.available)return '';
+ const on=playStats.enabled();
+ return `<div class="setting statsRow"><div><strong>参与匿名统计</strong><small>自愿开启，按日汇总访问、进入车库、发车、完赛和复玩。仅发送日期、入口类别和计数事件。</small></div>
+   <button class="toggle ${on?'on':''}" data-stats-switch data-act="statsChoice" role="switch" aria-label="参与匿名统计" aria-checked="${on}"></button></div>`
+}
+function statsSheet(){
+ modal('statsInfo','匿名统计','PLAY STATS',statsRow()+
+   '<p class="statsNote">帮王 Sir 看看有多少人真的开跑、又跑了一局。官网和游戏共用开关，随时可以关闭，不影响游玩。</p>'+
+   '<p class="statsNote">浏览器在本地按北京时间去重。计数服务只保存每日合计，分为抖音专链和其他入口。不会上传账号、成绩或设备标识。</p>')
+}
 function settingsSheet(){
  const row=(key,title,desc,opts)=>`<div class="setting"><div><strong>${title}</strong>${desc?'<small>'+desc+'</small>':''}</div>${opts?
   '<div class="choiceSet">'+opts.map((v,i)=>`<button data-act="set" data-key="${key}" data-id="${i}" class="${opt[key]===i?'on':''}" aria-pressed="${opt[key]===i}">${v}</button>`).join('')+'</div>':
@@ -135,6 +146,7 @@ function settingsSheet(){
    `<div class="setting"><div><strong>实测帧率</strong><small>比赛计时下方显示每秒帧数和平均帧间隔</small></div><button data-act="showFps" class="toggle ${G.showFps?'on':''}" role="switch" aria-label="实测帧率" aria-checked="${!!G.showFps}"></button></div>`+
    row('auto','自动加速','关闭后手动给油，松开油门自然减速')+
    row('calm','减少动态效果','减弱镜头拉伸，关闭抖动和速度线')+
+   statsRow()+
    row('sound','游戏声音','包括电机声、提示和音乐')+
    row('music','背景音乐','比赛中循环播放')+
    (opt.music&&opt.sound?`<div class="songRow"><div>${icon('sound')}${songs[songFor(opt.course)[0]].name}<small>VOLT</small></div><button data-act="listen" id="listen">${audioEngine.audition?'停止':'试听'}</button></div>`:''));

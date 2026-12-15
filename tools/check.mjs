@@ -143,6 +143,8 @@ for(const f of ['README.md','README.en.md','ASSETS.md','CONTRIBUTING.md','PRESS.
    if(!link.includes('://')&&!link.startsWith('#'))assert(existsSync(link),f+' references '+link)
  }
 }
+for(const f of webFiles.slice(0,3))assert(read(f).includes(read('src/stats.js')),'Missing shared opt-in client in '+f);
+run('checks-stats.mjs');
 console.log('PASS standalone HTML, MIT notice, two songs, 81 cards, four localized pages, links, structured data, sitemap and project facts');
 if(!process.argv.includes('--release')){
  for(const f of ['checks','checks-models','checks-motion','checks-hud','checks-replay','checks-laps','checks-grounds','checks-packed','checks-trackside','checks-visibility'])run(f+'.mjs')

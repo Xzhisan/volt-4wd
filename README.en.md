@@ -30,6 +30,8 @@ Choose one of five paint options in the garage, or edit your local source with a
 
 Open the downloaded HTML file or `docs/play/index.html` in a WebGL 2 desktop browser. No runtime CDN, npm install or server is required. Saves are local to the browser and may differ between the website and local files.
 
+**Anonymous play counts are off by default.** Opt in or out on the official homepage or in the garage settings (匿名统计). Your browser deduplicates locally. Only the day (UTC+8), link category (Douyin link or other) and a fixed event for visits, garage entries, starts, finishes or repeat play are sent. No account, results, full URLs or device identifiers are included. Offline files, localhost and forks on other hosts never send counts. A stats outage does not interrupt racing.
+
 ```sh
 git clone https://github.com/Xzhisan/volt-4wd.git
 cd volt-4wd

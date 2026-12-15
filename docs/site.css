@@ -56,6 +56,17 @@ h1 b{color:var(--yellow);font-weight:inherit}
 .primary:hover{background:#fff07e}
 .film:hover{background:#1a2543}
 .device{font-size:13px;color:#b3bdd3;letter-spacing:.026em}
+#statsControl{width:fit-content;max-width:28rem;border:0}
+#statsControl summary{width:fit-content;gap:8px;font-size:14px;font-weight:600;padding:9px 0;color:#d6e1f2}
+#statsControl summary:after{font-size:19px}
+#statsControl summary span{color:#83ebff}
+.statsBox{padding:16px;border:1px solid #445269;border-radius:10px;background:#0c1424f5}
+#statsControl p{color:#d5def0;font-size:15px;line-height:1.65;padding:0}
+#statsControl button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%;margin-top:8px;padding:0;font-size:15px;font-weight:700;text-align:left}
+#statsControl i{display:block;flex:none;width:46px;padding:3px;border-radius:18px;background:#53627e}
+#statsControl i:before{content:"";display:block;width:20px;height:20px;background:#fff;border-radius:50%}
+#statsControl .on i{background:var(--yellow)}
+#statsControl .on i:before{transform:translateX(20px);background:#0f1928}
 .caption{position:absolute;bottom:26px;right:0;gap:12px;font:700 12px/1.2 var(--type);letter-spacing:.11em;text-shadow:1px 2px 3px black}
 .caption i{width:35px;height:1px;background:#fff9}
 .caption strong{font:italic 1000 17px var(--race);color:var(--yellow)}

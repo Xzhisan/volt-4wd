@@ -138,6 +138,13 @@ for(const en of [false,true]){
    <p class="pitch">${t('六车，三圈。连漂满 3 秒、全场最长，再减 5 秒。','Six cars. Three laps. Own the longest drift for at least three seconds and take five seconds off your time.')}</p>
    ${actions}
    <p class="device">${t('免费 · 无需登录 · 手机横屏 / 电脑键盘','Free · Touch or keyboard · Chinese game interface')}</p>
+   <details id="statsControl" hidden>
+    <summary class="statsLabel">${t('匿名统计','Anonymous play counts')} <span data-stats-status>${t('关','Off')}</span></summary>
+    <div class="statsBox">
+     <p id="statsNotice">${t('自愿开启，统计访问、进入车库、发车、完赛和复玩。浏览器在本地按北京时间去重，只发送日期、入口类别（抖音专链或其他）和计数事件。不上传账号、成绩或设备标识。官网和车库共用开关，可随时关闭。','Opt in to count visits, garage entries, starts, finishes and repeat play. Your browser deduplicates locally each day (UTC+8). Only the date, link category (Douyin link or other) and a counter event are sent. No account, score or device ID. Turn it off here or in the garage at any time.')}</p>
+     <button type="button" role="switch" aria-checked="false" aria-describedby="statsNotice" data-stats-switch>${t('参与匿名统计','Share anonymous play counts')}<i></i></button>
+    </div>
+   </details>
    </div>
    <div class="caption"><strong>01</strong> ${t('赤焰猎隼','BLAZE FALCON')} <i></i> ${t('星环引力','ORBITAL ZERO')}</div>
   </div>
@@ -216,7 +223,24 @@ ${footer(t,pre,'#top')}
    }
  }
  for(const b of buttons)b.onclick=()=>controls(b.dataset.input);
- controls(matchMedia('(pointer:coarse)').matches?'touch':'keys')
+ controls(matchMedia('(pointer:coarse)').matches?'touch':'keys');
+ ${read('src/stats.js')}
+ const playStats=createPlayStats();
+ if(playStats.available){
+   document.querySelector('[data-stats-switch]').onclick=()=>playStats.choose(!playStats.enabled());
+   playStats.show('home');
+   // Keep this one public link label on the way to the garage, even if the
+   // player waits until then to opt in. Never forward the original query.
+   if(new URLSearchParams(location.search).get('from')==='douyin'){
+     for(const link of document.querySelectorAll('a[href]')){
+       const url=new URL(link.href);
+       if(url.origin===location.origin&&['/volt-4wd/play/','/volt-4wd/en/','/volt-4wd/'].includes(url.pathname)
+          &&!link.getAttribute('href').startsWith('#')){
+         url.search='?from=douyin';link.href=url.href
+       }
+     }
+   }
+ }
 </script>
 </body>
 </html>`);

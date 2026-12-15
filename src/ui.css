@@ -29,6 +29,14 @@ svg{width:1.38em;height:1.38em;display:block;fill:none;stroke:currentColor;strok
 .top,.inspectTop{position:absolute;left:var(--l);top:var(--t);right:var(--r);display:flex;align-items:center;justify-content:space-between}
 .brand>svg,#boot svg{width:16.65em;height:auto;color:#fff;stroke:none;fill:currentColor;filter:drop-shadow(0 3px 8px #040c1c66);overflow:visible}
 .tools{display:flex;align-items:center;gap:1.04em}
+#statsControl{gap:.56em;white-space:nowrap;font-size:clamp(12px,1em,18px);height:clamp(36px,3em,54px);padding:0 1em;border:1px solid var(--line);border-radius:3em;background:#0e1c31d6;color:#e2eaf7;font-weight:650}
+#statsControl span{font-weight:800;color:var(--aqua)}
+#sheet .statsRow small,.statsNote{font-size:max(.9em,14px);line-height:1.6;color:#c3d2e8}
+.statsNote{margin:.9em 0 .25em}
+@media(orientation:portrait),(max-width:610px){
+ #statsControl{position:absolute;right:0;top:calc(100% + 4px);height:clamp(28px,2.43em,38px);font-size:clamp(12px,.94em,16px);padding:0 .8em}
+}
+@media(orientation:portrait) and (max-height:600px){#statsControl{display:none}}
 .tool{width:clamp(39px,3.07em,68px);height:clamp(39px,3.07em,68px);aspect-ratio:1;border-radius:50%;background:#10192cbe;box-shadow:inset 0 0 0 1px #daefff36,0 4px 16px #0002;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .tool svg{width:51%;height:51%;stroke-width:1.95}
 #modelInfo{position:absolute;left:var(--l);top:47.2%;transform:translateY(-50%);width:max-content;display:flex;align-items:flex-start;flex-direction:column}

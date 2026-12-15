@@ -52,6 +52,7 @@ class RacePace {
  }
 }
 const pace=new RacePace();
+const playStats=createPlayStats();
 
 
 const canvas=el('game'),heldKeys=new Set(),pulses=new Set();
@@ -104,6 +105,7 @@ function screen(key){
  el('hud').hidden=!(key==='race'||key==='paused');
  el('afterRace').hidden=key!=='results';
  el('boot').hidden=key!=='boot';
+ if(key==='home')playStats.show('garage');
  if(visual){
    visual.orbit.inspect=key==='inspect';
    if(key==='home'){
@@ -187,6 +189,8 @@ function doAction(key,node=null){
    case 'undertray':showUndertray(!visual.orbit.inverted);break;
    case 'resetView':showUndertray(false);Object.assign(visual.orbit,{angle:.83,goal:.83,alt:.386,zoom:1});break;
    case 'settings':settingsSheet();trackMotion();break;
+   case 'statsInfo':statsSheet();break;
+   case 'statsChoice':playStats.choose(!playStats.enabled());break;
    case 'showFps':G.showFps=!G.showFps;settingsSheet();break;
    case 'listen':audioEngine.preview(opt.course);break;
    case 'controller':wheel.choose(node.dataset.control);break;
@@ -360,7 +364,7 @@ function frameLoop(now){
      }
    }else if(G.screen==='race'){
      const r=G.race;if(!r)throw Error('赛道未载入');
-     const input=inputState();accum+=dt;
+     const input=inputState(),waiting=r.countdown>0;accum+=dt;
      if(accum>=fixedStep){
        while(accum>=fixedStep){
          simulate(r,input,fixedStep);accum-=fixedStep;
@@ -368,6 +372,7 @@ function frameLoop(now){
        }
        pulses.clear()
      }
+     if(waiting&&r.countdown===0)playStats.start(r);
      if(raw>0&&!r.finish){
        const prior=pace.target,next=pace.raceFrame(raw,quality,opt.quality===0&&(r.countdown<2.5||r.clock>0));
        if(next!==quality||prior!==pace.target){quality=next;invalid()}
@@ -375,7 +380,7 @@ function frameLoop(now){
      visual.events(r,audioEngine,opt.calm);
      visual.race(r,dt,clock,opt.calm,opt.quality===2?.69:quality);
      refreshHUD(r);audioEngine.frame(r,true);changed=false;
-     if(r.finish)endRace(r)
+     if(r.finish){playStats.finish(r);endRace(r)}
    }else if(G.screen==='results'&&G.post&&!G.post.suspended){
      finishFrame(dt,clock,opt.quality===2?.69:quality);changed=false
    }else if(G.screen==='paused'&&changed&&G.race){
