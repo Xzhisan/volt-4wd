@@ -28,7 +28,9 @@ Choose one of five paint options in the garage, or edit your local source with a
 
 ## Run and build
 
-Open the downloaded HTML file or `docs/play/index.html` in a WebGL 2 desktop browser. No runtime CDN, npm install or server is required. Saves are local to the browser and may differ between the website and local files.
+**Web soundtrack.** Preview 弯心点火 on course 1 or 逆风飞驰 on course 3 in garage settings. The game code is MIT licensed. The two recordings in the official web version have [separate terms](ASSETS.md). For an MIT-only build with synthesized music, run `node build.mjs --mit` and use `dist/volt-4wd.html`.
+
+The v1.0.0 release download includes the synthesized score. Open the downloaded HTML file or `docs/play/index.html` in a WebGL 2 desktop browser. No runtime CDN, npm install or server is required. Saves are local to the browser and may differ between the website and local files.
 
 **Anonymous play counts are off by default.** Opt in or out on the official homepage or in the garage settings (匿名统计). Your browser deduplicates locally. Only the day (UTC+8), link category (Douyin link or other) and a fixed event for visits, garage entries, starts, finishes or repeat play are sent. No account, results, full URLs or device identifiers are included. Offline files, localhost and forks on other hosts never send counts. A stats outage does not interrupt racing.
 

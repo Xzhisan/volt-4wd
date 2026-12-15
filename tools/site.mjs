@@ -84,16 +84,16 @@ for(const en of [false,true]){
  [t('怎么赢下漂移竞速？','How do I win a drift race?'),t('六辆车跑三圈，按实际用时减去漂移抵时排名。弯中有效漂移每秒抵 0.1 秒，连到 2 秒后每秒抵 0.15 秒，6 秒后每秒抵 0.2 秒。全场最长的连续漂移满 3 秒，再抵 5 秒。道具赛沿用这套规则，计时赛只看实际用时。','Six cars race for three laps. Each second of active drift saves 0.10 seconds, rising to 0.15 after two seconds and 0.20 after six. The longest chain earns another five seconds if it lasts at least three. Item Race uses the same scoring. Time Attack counts raw time.')],
  [t('能用手机玩吗？','Can I play on my phone?'),t('可以。用支持 WebGL 2 的浏览器打开并横屏，默认自动加速。设置里可选摇杆、双键或体感。体感需要设备支持和浏览器许可，建议通过 HTTPS 试玩。机型、浏览器和省电设置都会影响帧率。','Yes. Use a WebGL 2 browser in landscape. Touch starts with auto-acceleration. Choose stick, dual buttons or tilt in settings. Tilt needs device support and permission. Use the HTTPS version for sensors. Frame rate varies by device and power settings.')],
  [t('三种比赛怎么选？能和朋友联机吗？','Which mode should I pick? Is there online multiplayer?'),t('漂移竞速适合第一局，道具赛可以用涡轮、脉冲和护盾，计时赛可以追自己的最快圈幽灵车。当前是单人游戏，对手由本机 AI 控制。把链接发给朋友，大家可以各自挑战同一条赛道。','Start with 漂移竞速 for a drift race. 道具赛 adds turbo, pulse and shield pickups. 计时赛 lets you chase a ghost of your best lap. This is a single-player game against local AI. Send a friend the same track link and compare times.')],
- [t('怎样保存到电脑离线玩？','How do I play offline?'),t('下载 volt-4wd.html，保存后用支持 WebGL 2 的桌面浏览器打开。模型、音乐和赛道都在这一个文件里。游戏无需登录，设置和成绩留在当前浏览器。切换网址、换浏览器或清除站点数据后，记录可能不再可见。','Save volt-4wd.html and open it in a WebGL 2 desktop browser. The cars, tracks and music are in the file. No account is required. Settings and results are stored in this browser and may be unavailable after switching locations, changing browsers or clearing site data.')],
+ [t('怎样保存到电脑离线玩？','How do I play offline?'),t('下载 volt-4wd.html，保存后用支持 WebGL 2 的桌面浏览器打开。离线下载版 v1.0.0 内含模型、赛道和合成配乐。游戏无需登录，设置和成绩留在当前浏览器。切换网址、换浏览器或清除站点数据后，记录可能不再可见。','Save volt-4wd.html and open it in a WebGL 2 desktop browser. The v1.0.0 download includes the cars, tracks and synthesized score. No account is required. Settings and results are stored in this browser and may be unavailable after switching locations, changing browsers or clearing site data.')],
  [t('可以让 AI 帮我改四驱车的涂装吗？','Can I use AI to customize a car in VOLT 4WD?'),t('可以。在电脑上下载源码，用自己的 AI 编程助手编辑 src/paint.js。以 17 号极昼流星为例，改四个色值就能换掉车身主色、辅色、拉线和金属件颜色。游戏内提供 5 种涂装选项，定制在你的本地副本里完成。','Yes. Download the source on a computer and ask your own AI coding assistant to edit src/paint.js. For car 17, Solstice, four colors control the body, contrast panels, pinstripes and metal parts. The game has five paint options. Custom edits stay in your own build.')],
  [t('如何试玩自己改过的车？','How do I test my own livery?'),t('在源码根目录用 Node.js 24 运行 node build.mjs 和 node checks.mjs，然后用支持 WebGL 2 的浏览器打开本地 docs/play/index.html。选中改过的车，点第一种「经典」涂装，查看车库里的 3D 模型。','From the source folder, run node build.mjs and node checks.mjs with Node.js 24. Open your local docs/play/index.html in a WebGL 2 browser. Choose the car you edited and select the first paint option, 经典 (Classic), to see the 3D model.')],
- [t('能改车、改赛道或用在自己的项目里吗？','Can I modify the game and share a fork?'),t('本仓库按 MIT 许可开放。可以修改、分发和商用，分发副本或实质部分时须保留版权与许可声明。自行添加的音乐、车模和贴图需要另行确认权利。','Yes. The project uses the MIT license. Keep the copyright and license notice in copies or substantial portions. Make sure you have the rights to any new cars, textures or music you add.')]
+ [t('能改车、改赛道或用在自己的项目里吗？','Can I modify the game and share a fork?'),t('游戏代码按 MIT 开源，可修改、分发和商用，须保留版权和许可声明。官方网页的《弯心点火》《逆风飞驰》两段录音单独授权。发布改版时，可运行 node build.mjs --mit 生成全 MIT 的合成配乐版。','Yes. The game code uses the MIT license. Keep the copyright and license notice in copies or substantial portions. The two recordings in the official web version have separate terms. Run node build.mjs --mit for an MIT-only build with synthesized music.')]
  ];
  const graph=[
   {'@type':['VideoGame','WebApplication'],'@id':base+'#game',name:'电光四驱',alternateName:'VOLT 4WD',url:canonical,description:desc,
    author:person,inLanguage:'zh-Hans',image:base+'assets/share.jpg',genre:['Arcade racing','Drifting'],
    gamePlatform:'Web browser',operatingSystem:'Any',screenshot:[base+'assets/skyrail.webp',base+'assets/sun.webp'],subjectOf:{'@id':canonical+'customize/#article'},softwareRequirements:'WebGL 2',applicationCategory:'GameApplication',playMode:'https://schema.org/SinglePlayer',
-   isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},license:repo+'/blob/trunk/LICENSE',downloadUrl:file,
+   isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},license:repo+'/blob/trunk/ASSETS.md',downloadUrl:file,
    potentialAction:{'@type':'PlayAction',target:base+'play/'}},
   {'@type':'FAQPage','@id':canonical+'#faq',url:canonical+'#faq',about:{'@id':base+'#game'},inLanguage:lang,mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
   website,source,
@@ -210,7 +210,7 @@ for(const en of [false,true]){
 </section>
 <section class="outro"><img src="${assets}tunnel.webp" width="1200" height="644" alt="" loading="lazy"><div class="wrap"><h2>${t('下一弯，别松手。','One more bend.')}</h2>
  <div class="actions">${race()}<a href="${file}" class="film">${t('下载离线版','Download offline')}${arrow}</a></div>
- <p class="device">HTML · WebGL 2 · MIT</p></div></section>
+ <p class="device">HTML · WebGL 2 · ${t('代码 MIT · 网页配乐单独授权','MIT code · Separate web music terms')}</p></div></section>
 </main>
 ${footer(t,pre,'#top')}
 <script>
@@ -290,6 +290,6 @@ ${fleet} cars, ${tracks.length} reversible tracks and ${shortcuts} shortcut rout
 ## Source and rights
 
 - [源码 / Source](${repo}) — Vanilla JavaScript, WebGL 2 and Web Audio.
-- [许可 / License](${repo}/blob/trunk/LICENSE) — MIT. Retain the copyright and license notices.
-- [素材来源 / Asset provenance](${repo}/blob/trunk/ASSETS.md) — Original procedural cars, graphics and music. Use original or appropriately licensed assets for modifications.
+- [许可 / License](${repo}/blob/trunk/LICENSE) — MIT covers the code and synthesized score. Retain the copyright and license notices.
+- [素材来源 / Asset provenance](${repo}/blob/trunk/ASSETS.md) — The web recordings 弯心点火 and 逆风飞驰 have separate music terms. Run node build.mjs --mit for an MIT-only game with the synthesized score.
 - [站点地图 / Sitemap](${base}sitemap.xml)`);

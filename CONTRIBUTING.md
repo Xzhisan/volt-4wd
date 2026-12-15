@@ -24,7 +24,8 @@ node tools/check.mjs
 1. 执行 `node build.mjs --studio`，在支持 WebGL 2 和 WebP 导出的桌面浏览器中打开本机 `studio.html`。
 2. 点击 **Render car and track cards**，等待 81 张图片渲染并点击 **Save previews.json**。检查新图，将下载的文件放到 `src/previews.json`。
 3. 执行 `node build.mjs`，检视车库和捷径图鉴。拍摄工具只进入 `studio.html`，正常比赛不会载入它。
-4. 如需改配乐，先让系统命令行可以调用含 AAC 编码器的 FFmpeg，然后运行 `node tools/score.mjs`。这会覆盖两份 `audio/*.m4a`。改动曲长时同步更新 `src/audio.js` 的循环帧数和赛道偏移。正常构建直接读已提交的音频。
+4. `node build.mjs --mit` 独立生成 `dist/volt-4wd.html`，使用程序合成配乐。重制这两首合成曲时，用含 AAC 编码器的 FFmpeg 运行 `node tools/score.mjs`。它会覆盖两份 `audio/*.m4a`。改动曲长时同步更新 `tools/soundtrack.mjs` 中 `synth` 的循环帧数和赛道偏移。
+5. 常规构建从已提交的 `docs/play/index.html` 复用内嵌的两段网页原声。只读取音频数据，并逐首核对 SHA-256，其他内容从源码重新生成。缺失或不匹配时构建中止，以免静默换曲。维护者可以运行 `node build.mjs --ost-dir <目录>`，从本机的 `ignition.m4a` 和 `tailwind.m4a` 重新生成该页。原始音频不单独上传。发布改版请使用 MIT 版或另行确认[音乐权限](ASSETS.md)。
 
 ## 提交前
 

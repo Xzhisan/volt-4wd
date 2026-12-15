@@ -149,7 +149,7 @@ function settingsSheet(){
    statsRow()+
    row('sound','游戏声音','包括电机声、提示和音乐')+
    row('music','背景音乐','比赛中循环播放')+
-   (opt.music&&opt.sound?`<div class="songRow"><div>${icon('sound')}${songs[songFor(opt.course)[0]].name}<small>VOLT</small></div><button data-act="listen" id="listen">${audioEngine.audition?'停止':'试听'}</button></div>`:''));
+   (opt.music&&opt.sound?`<div class="songRow"><div>${icon('sound')}${songs[songFor(opt.course)[0]].name}<small>${scoreSheet.credit}</small></div><button data-act="listen" id="listen">${audioEngine.audition?'停止':'试听'}</button></div>`:''));
  $('.sheetBody').scrollTop=scroll;wheelChanged()
 }
 function helpSheet(){

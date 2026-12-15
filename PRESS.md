@@ -21,7 +21,7 @@
 | 类型 | 3D 街机赛车、漂移、竞速、单人 |
 | 运行 | 支持 WebGL 2 的浏览器，触控、键盘、可选体感 |
 | 语言 | 游戏界面为简体中文，主页和入门说明有中英文 |
-| 定价与许可 | 免费 · [MIT](LICENSE) |
+| 定价与许可 | 免费 · [代码 MIT](LICENSE) · [官方网页配乐单独授权](ASSETS.md) |
 | 链接 | [主页](https://xzhisan.github.io/volt-4wd/) · [集锦](https://xzhisan.github.io/volt-4wd/play/#highlights) · [仓库](https://github.com/Xzhisan/volt-4wd) |
 
 ## 实拍素材

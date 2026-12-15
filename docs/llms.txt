@@ -29,6 +29,6 @@
 ## Source and rights
 
 - [源码 / Source](https://github.com/Xzhisan/volt-4wd) — Vanilla JavaScript, WebGL 2 and Web Audio.
-- [许可 / License](https://github.com/Xzhisan/volt-4wd/blob/trunk/LICENSE) — MIT. Retain the copyright and license notices.
-- [素材来源 / Asset provenance](https://github.com/Xzhisan/volt-4wd/blob/trunk/ASSETS.md) — Original procedural cars, graphics and music. Use original or appropriately licensed assets for modifications.
+- [许可 / License](https://github.com/Xzhisan/volt-4wd/blob/trunk/LICENSE) — MIT covers the code and synthesized score. Retain the copyright and license notices.
+- [素材来源 / Asset provenance](https://github.com/Xzhisan/volt-4wd/blob/trunk/ASSETS.md) — The web recordings 弯心点火 and 逆风飞驰 have separate music terms. Run node build.mjs --mit for an MIT-only game with the synthesized score.
 - [站点地图 / Sitemap](https://xzhisan.github.io/volt-4wd/sitemap.xml)

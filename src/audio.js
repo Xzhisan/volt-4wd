@@ -1,11 +1,7 @@
-// Original synth scores, stored with a half-second wraparound on each end.
+// Both soundtracks have a half-second wraparound on each end.
 // Loop inside the decoded buffer. This keeps AAC priming and end padding out
 // of the music, including in WebKit. Never schedule loop joins with JS timers.
-const songs=[
- {name:'极昼追光',frames:2457600,trim:1.0},
- {name:'入夜电流',frames:2211840,trim:1.0}
-];
-const playlist=[[0,0],[1,0],[1,23.04],[0,12.8],[1,34.56],[0,25.6],[1,11.52],[0,38.4],[1,28.8]];
+const {songs,playlist}=scoreSheet;
 const songFor=course=>playlist[course]||playlist[0];
 class AudioEngine {
  constructor(){
@@ -42,6 +38,8 @@ class AudioEngine {
    }catch(_){}
  }
  set(sound,music){
+   // Let a deliberate re-enable retry a failed decode, never every frame.
+   if(sound&&music&&!(this.active&&this.music))this.failure=false;
    this.active=sound;this.music=music;
    if(!this.ctx||!this.master)return;
    const t=this.ctx.currentTime;
@@ -76,7 +74,9 @@ class AudioEngine {
  preview(course){
    if(this.audition){this.stopSong();return}
    if(!this.ctx||!this.active||!this.music)return;
-   this.prepare(course);this.audition=true;this.refreshPreview();
+   this.prepare(course);
+   if(this.failure)return;
+   this.audition=true;this.refreshPreview();
    if(this.decoded)this.startSong(0)
  }
  startSong(offset){
@@ -118,7 +118,8 @@ class AudioEngine {
    if(!this.active||!this.music){this.stopSong();return}
    if(r.countdown>0)return;
    if(!this.source){
-     if(!this.failure&&this.index!==songFor(r.route.meta.id)[0])this.prepare(r.route.meta.id);
+     if(!this.failure&&!this.loading&&(!this.decoded||this.index!==songFor(r.route.meta.id)[0]))
+       this.prepare(r.route.meta.id);
      this.startSong(this.offset)
    }
    if(!this.source)return;

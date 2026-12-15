@@ -59,7 +59,9 @@
 
 ## 运行和开发
 
-**玩游戏**可以下载 [volt-4wd.html](https://github.com/Xzhisan/volt-4wd/releases/latest/download/volt-4wd.html)，用支持 WebGL 2 的桌面浏览器直接打开。音乐和预览图已经内嵌。手机建议走[在线入口](https://xzhisan.github.io/volt-4wd/play/)。本地文件和网站可能使用不同的存档空间。
+**网页配乐**　进「霓虹天港」听《弯心点火》，或选「蓝渊回廊」听《逆风飞驰》。可在车库设置里试听。游戏代码仍按 MIT 开源，这两段录音[单独授权](ASSETS.md)。要分发全 MIT 的合成配乐版，运行 `node build.mjs --mit`，使用 `dist/volt-4wd.html`。
+
+**玩游戏**可以下载 [volt-4wd.html](https://github.com/Xzhisan/volt-4wd/releases/latest/download/volt-4wd.html)，用支持 WebGL 2 的桌面浏览器直接打开。离线下载版 v1.0.0 内嵌合成配乐和预览图。手机建议走[在线入口](https://xzhisan.github.io/volt-4wd/play/)。本地文件和网站可能使用不同的存档空间。
 
 **匿名统计**默认关闭，可在官网或车库设置里自愿开启，随时关闭。仅官方网页会向计数服务发送北京时间日期、入口类别（抖音专链或其他）和固定计数事件，按日汇总访问、进入车库、开赛、完赛和复玩。浏览器本地去重，不发送账号、成绩、完整网址或设备标识。离线文件、本机开发和其他站点上的副本不会发送统计。统计服务不可用时仍可正常比赛。
 

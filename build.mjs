@@ -1,7 +1,14 @@
 // The assembled game is a local, standalone document. No bundler or network needed.
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
+import {dirname,resolve} from 'node:path';
+import {official,synth,musicFiles,musicNotice} from './tools/soundtrack.mjs';
+const args=process.argv.slice(2),mit=args[0]==='--mit',studio=args[0]==='--studio';
+const ost=args[0]==='--ost-dir';
+if(args.length&&!(args.length===1&&(mit||studio))&&!(ost&&args.length===2&&args[1]&&!args[1].startsWith('-')))
+ throw Error('Usage: node build.mjs [--mit | --studio | --ost-dir <directory>]');
+const dir=ost?resolve(args[1]):null;
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 const sources=['math','geometry','gl','decor','paint','coachwork','cars','routes','scenery','islands','byways','shows','world','race','audio','scene','replay','controls','stats','ui','finish','main'];
 const read=p=>readFileSync(p,'utf8');
@@ -34,7 +41,6 @@ function makePlans(){
    return {plan,elevation:round(high-low),flights:r.flights.length,forks:r.forks.length,branches}
  })
 }
-const studio=process.argv.includes('--studio');
 const images=studio?{}:JSON.parse(read('src/previews.json'));
 const routes=['math','routes'].map(name=>read('src/'+name+'.js')).join('\n');
 images.plans=new Script(routes+'\n('+makePlans.toString()+')()').runInNewContext();
@@ -48,13 +54,17 @@ if(studio){
  const urls=Object.entries(images).filter(([k])=>k!=='plans').map(([,v])=>v);
  if(urls.length!==count||new Set(urls).size!==count||urls.some(u=>!/^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(u)))throw Error('Incomplete preview set');
 }
-const soundtrack=studio?[]:['daybreak','current'].map(id=>readFileSync('audio/'+id+'.m4a').toString('base64'));
-js="(()=>{'use strict';\nconst previews="+previews+";\nconst soundtrack="+JSON.stringify(soundtrack)+";\n"+js+'\n})();';
+const out=studio?'studio.html':mit?'dist/volt-4wd.html':'docs/play/index.html';
+const sheet=mit||studio?synth:official;
+if(sheet===official&&!dir&&!existsSync(out))
+ throw Error('Missing official game page. Restore docs/play/index.html, supply --ost-dir or use --mit.');
+const soundtrack=studio?[]:musicFiles({mit,dir,html:mit||dir?null:read(out)});
+const notice=mit||studio?'':musicNotice+'\n\n';
+js="(()=>{'use strict';\nconst previews="+previews+";\nconst soundtrack="+JSON.stringify(soundtrack)+";\nconst scoreSheet="+JSON.stringify(sheet)+";\n"+js+'\n})();';
 new Script(js,{filename:'volt.js'});
 const html=read('src/layout.html')
- .replace('<!doctype html>',()=>"<!doctype html>\n<!--\n"+read('LICENSE').trim()+"\n-->")
+ .replace('<!doctype html>',()=>"<!doctype html>\n<!--\n"+notice+read('LICENSE').trim()+"\n-->")
  .replace('/*STYLE*/',()=>read('src/ui.css')).replace('/*GAME*/',()=>js);
-const out=studio?'studio.html':'docs/play/index.html';
-if(!studio)mkdirSync('docs/play',{recursive:true});
+mkdirSync(dirname(out),{recursive:true});
 writeFileSync(out,html);
 console.log(out+'  '+(Buffer.byteLength(html)/1024).toFixed(1)+' KiB');

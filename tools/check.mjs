@@ -8,29 +8,25 @@ import assert from 'node:assert/strict';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const read=p=>readFileSync(p,'utf8');
 const site='https://xzhisan.github.io/volt-4wd/';
-const run=script=>{
- const result=spawnSync(process.execPath,[script],{encoding:'utf8',maxBuffer:8*1024*1024});
+const run=(script,...args)=>{
+ const result=spawnSync(process.execPath,[script,...args],{encoding:'utf8',maxBuffer:8*1024*1024});
  if(result.error)throw result.error;
  if(result.status!==0){
    console.error(result.stdout.slice(-1000),result.stderr.slice(-1600));
    throw Error('Check failed in '+script)
  }
- console.log('PASS',script);
+ console.log('PASS',script,...args);
 };
 const pages=['','en/','customize/','en/customize/'];
 const webFiles=['docs/play/index.html',...pages.map(s=>'docs/'+s+'index.html'),'docs/sitemap.xml','docs/assets/mark.svg','docs/llms.txt'];
 const before=webFiles.map(read);
-run('build.mjs');run('tools/site.mjs');
+run('build.mjs');run('build.mjs','--mit');run('tools/site.mjs');
 for(const [i,f] of webFiles.entries())assert.equal(read(f)===before[i],true,'Regenerate '+f+' and commit it');
 const game=read(webFiles[0]);
 assert(game.includes(read('LICENSE').trim()),'MIT notice missing from offline build');
 assert(!game.includes('window.renderShot=')&&!game.includes('function studioInput('));
 assert(!/<(?:script|img|iframe|video|audio)\b[^>]*?\bsrc=["'](?:https?:|\/\/)/i.test(game),'External content in game');
-for(const [id,name] of ['daybreak','current'].entries()){
- const audio=readFileSync('audio/'+name+'.m4a');
- assert.equal(audio.toString('ascii',4,8),'ftyp');
- assert(game.includes(audio.toString('base64')),'Missing music '+id);
-}
+run('checks-music.mjs');
 const cards=JSON.parse(read('src/previews.json'));
 assert.equal(Object.keys(cards).length,81);
 for(const job of JSON.parse(read('tools/shots.json'))){
@@ -68,6 +64,7 @@ for(const slug of pages){
  assert.equal(page.url,url);
  assert.equal(page.isPartOf['@id'],node('WebSite')['@id']);
  assert.equal(node('SoftwareSourceCode').codeRepository,project);
+ assert.equal(node('SoftwareSourceCode').license,project+'/blob/trunk/LICENSE');
  assert(html.includes('<meta name="robots" content="index,follow,max-image-preview:large">'));
  assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
  assert(html.includes('rel="canonical" href="'+url+'"'));
@@ -109,6 +106,8 @@ for(const slug of pages){
    const gameInfo=node('VideoGame'),faq=node('FAQPage');
    assert.equal(gameInfo['@id'],page.mainEntity['@id']);
    assert.equal(gameInfo.url,url);
+   assert.equal(gameInfo.license,project+'/blob/trunk/ASSETS.md');
+   assert(html.includes('node build.mjs --mit'));
    assert.equal(gameInfo.isAccessibleForFree,true);
    assert.equal(gameInfo.inLanguage,'zh-Hans');
    assert.equal(gameInfo.subjectOf['@id'],url+'customize/#article');
@@ -145,7 +144,7 @@ for(const f of ['README.md','README.en.md','ASSETS.md','CONTRIBUTING.md','PRESS.
 }
 for(const f of webFiles.slice(0,3))assert(read(f).includes(read('src/stats.js')),'Missing shared opt-in client in '+f);
 run('checks-stats.mjs');
-console.log('PASS standalone HTML, MIT notice, two songs, 81 cards, four localized pages, links, structured data, sitemap and project facts');
+console.log('PASS standalone HTML, separate music terms, MIT-only build, 81 cards, four localized pages, links, structured data, sitemap and project facts');
 if(!process.argv.includes('--release')){
  for(const f of ['checks','checks-models','checks-motion','checks-hud','checks-replay','checks-laps','checks-grounds','checks-packed','checks-trackside','checks-visibility'])run(f+'.mjs')
 }

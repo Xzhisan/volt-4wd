@@ -1,6 +1,6 @@
 # 美术、配乐与许可 / Asset provenance
 
-[MIT](LICENSE) 覆盖这份仓库随附的代码、项目自制图形、声音、文稿和游戏截图。发布者为王 Sir · Sean。我们使用编程助手参与代码、美术生成逻辑和文档制作。分发本项目的副本或实质部分时，请保留版权和许可声明。单文件游戏已在 HTML 头部附上该声明。
+[MIT](LICENSE) 覆盖游戏代码、自制图形、程序合成的音乐与音效、文稿和游戏截图。**官方网页内嵌的《弯心点火》《逆风飞驰》两段录音单独授权，排除在 MIT 许可范围外。** 发布者为王 Sir · Sean。我们使用编程助手参与代码、美术生成逻辑和文档制作。分发适用 MIT 的副本或实质部分时，请保留版权和许可声明。
 
 ## 图形
 
@@ -16,7 +16,9 @@
 
 ## 声音
 
-[tools/score.mjs](tools/score.mjs) 包含两首曲子的音符、节奏、振荡器、噪声、包络和延迟。`audio/daybreak.m4a`（极昼追光）和 `audio/current.m4a`（入夜电流）由该程序生成，另用 FFmpeg 编码为 AAC。FFmpeg 可执行文件不随项目分发。引擎、胎噪和界面提示由 [audio.js](src/audio.js) 在本机合成。项目没有外部采样库、流媒体或付费音频服务依赖。
+**网页原声**　王 Sir · Sean 使用 Suno 生成器乐素材，并为本游戏剪辑、调平和处理循环衔接。两段录音仅内嵌于 `docs/play/index.html`，可随本游戏播放。单独使用、改编或另行分发这些录音，请先取得相应许可。游戏内不连接 Suno。原始 WAV、账号和创作记录均不随包提供。
+
+**完全使用 MIT 素材的版本**　运行 `node build.mjs --mit`，分发 `dist/volt-4wd.html`。这个文件只含程序合成的两首配乐，不含上述两段录音。[tools/score.mjs](tools/score.mjs) 包含音符、节奏、振荡器、噪声、包络和延迟。`audio/daybreak.m4a`（极昼追光）和 `audio/current.m4a`（入夜电流）由该程序生成，另用 FFmpeg 编码为 AAC。FFmpeg 可执行文件不随项目分发。引擎、胎噪和界面提示由 [audio.js](src/audio.js) 在本机合成。
 
 ## 范围
 
@@ -24,6 +26,8 @@
 
 ## English
 
-The [MIT license](LICENSE) applies to this repository's code, project-created visual assets, soundtrack, documentation and screenshots. The project was built with coding-assistant support. Procedural meshes, Canvas graphics and shaders produce the cars and environments. The gallery and press images are engine renders. The [workshop](https://xzhisan.github.io/volt-4wd/en/customize/) shows the same v1.0.0 Solstice model from the same camera with four color values changed. The two AAC files are synthesized from the included note data and signal generators, with no input samples. FFmpeg and system fonts are not bundled.
+The [MIT license](LICENSE) covers the code, project-created visual assets, synthesized music and effects, documentation and screenshots. The project was built with coding-assistant support. Procedural meshes, Canvas graphics and shaders produce the cars and environments. The gallery and press images are engine renders. The [workshop](https://xzhisan.github.io/volt-4wd/en/customize/) shows the same v1.0.0 Solstice model from the same camera with four color values changed.
+
+**Music exception.** The recordings 弯心点火 and 逆风飞驰 embedded in `docs/play/index.html` are excluded from MIT. 王 Sir · Sean created the instrumental tracks with Suno and edited them into game loops. They are provided for playback within this game. Separate use, adaptation or redistribution of the recordings requires permission. For an MIT-only file, run `node build.mjs --mit` and distribute `dist/volt-4wd.html`. This uses the two synth tracks in `audio/`, generated with the included note data and oscillators. FFmpeg and system fonts are not bundled.
 
 Keep the copyright and license notice with copies or substantial portions. No license to third-party brands or designs is granted. Document the origin and rights for assets you add.

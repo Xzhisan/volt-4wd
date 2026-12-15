@@ -7,3 +7,4 @@ studio.html
 *.local
 *.xcuserstate
 coverage/
+/dist/volt-4wd.html
