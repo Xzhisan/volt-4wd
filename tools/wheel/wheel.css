@@ -1,0 +1,15 @@
+
+.phoneKey{height:clamp(36px,3em,54px);font-size:clamp(12px,1em,18px);font-weight:800;white-space:nowrap;gap:.6em;padding:0 1.2em;border:1px solid #57edff70;border-radius:3em;color:var(--aqua);background:#102538ee}
+.actions .phoneKey{grid-column:1/-1;justify-self:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.8em;line-height:1.65}
+.pair strong,.pair b{color:var(--aqua);font-size:1.15em}
+.pair p{margin:.55em 0}
+.pair img{width:min(16em,48vh,100%);aspect-ratio:1;background:white;padding:.8em;border-radius:.65em;margin:1em auto .5em;display:block}
+.pair img+b{display:block;text-align:center;letter-spacing:.08em}
+.guide{padding:1.3em;border-radius:.8em;background:#090f2080;align-self:start}
+.guide b{color:var(--gold)}
+@media(orientation:portrait),(max-width:650px){
+ .tools .phoneKey{position:absolute;right:0;top:calc(100% + 5px);height:32px}
+ .pair{grid-template-columns:1fr;gap:.6em}
+}
+#hud.phone #keys:before{content:"P1 PHONE";color:var(--aqua);font-weight:850;letter-spacing:.05em;padding:.3em .5em;border-radius:.35em;background:var(--ink)}

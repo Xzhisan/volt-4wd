@@ -19,6 +19,10 @@ node tools/check.mjs
 - 场地和渲染改动请跑 `node checks-grounds.mjs`、`node checks-trackside.mjs`、`node checks-visibility.mjs` 和 `node checks-packed.mjs`。
 - 修改主页和项目资料请编辑 `tools/site.mjs`，改车教程在 `tools/customize.mjs`。执行 `node tools/site.mjs` 重新生成中英文页面、站点地图与 `docs/llms.txt`，再用 `node tools/check.mjs --release` 检查。样式在 `docs/site.css` 和 `docs/customize.css`。站点从 `trunk` 的 `docs/` 提供，分叉后请更新页面和分享链接中的站点地址及仓库名。
 
+## 可选的手机方向盘
+
+想在电脑上看赛道、用手机转向，可单独[构建手机方向盘版](tools/wheel/README.md)。它使用本地的 Controller+ SDK，配对需要联网。常规构建和离线版不需要 SDK。
+
 ## 重拍图鉴与生成配乐
 
 1. 执行 `node build.mjs --studio`，在支持 WebGL 2 和 WebP 导出的桌面浏览器中打开本机 `studio.html`。
