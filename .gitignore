@@ -8,3 +8,4 @@ studio.html
 *.xcuserstate
 coverage/
 /dist/volt-4wd.html
+/dist/wheel/
