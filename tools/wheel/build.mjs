@@ -18,8 +18,8 @@ for(const name of ['LICENSE.md',...modules.map(p=>'src/'+p)]){
  hash.update(name+'\0').update(bytes).update('\0');
  files.set(name,bytes)
 }
-if(hash.digest('hex')!=='bcb67ee62d3975d3e29f8eab3d87ff98e9fa1ff4ddfffea59c8035089f9b95f7')
- throw Error('Expected unmodified Controller+ SDK v0.40.4 (LF)');
+if(hash.digest('hex')!=='57405130d80a51c92e327b1f30050e31a0ed2d3fcd66848d248bb5c1343b56f8')
+ throw Error('Expected unmodified Controller+ SDK v0.41.6 (LF)');
 
 execFileSync(process.execPath,['build.mjs','--mit'],{stdio:'inherit'});
 const read=p=>readFileSync(p,'utf8');

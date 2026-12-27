@@ -13,10 +13,12 @@ const phone=(()=>{
  function clear(){
    buttons=[];axis=0;pulses.delete('phoneJet');pulses.delete('phoneItem')
  }
- function input({playerId,input}){
+ function input({playerId,input,recovered}){
    if(!player||playerId!==player.id||G.screen!=='race'||G.race.finish||document.hidden)return;
    const jet=jetHeld(),item=down(3),stop=down(9),reset=resetHeld();
    buttons=input.buttons;axis=steerAxis(input.axes[0]);
+   // Restore held controls after a stale release without replaying presses.
+   if(recovered)return;
    if(down(9)&&!stop){clear();pause();return}
    if(resetHeld()&&!reset&&G.race.countdown<=0)respawn(G.race,true);
    if(jetHeld()&&!jet)pulses.add('phoneJet');
@@ -147,7 +149,7 @@ const phone=(()=>{
      const [{createRoom,trackPlayers},surface]=await Promise.all([import('./sdk/src/relay-host.mjs'),import('./sdk/src/surface.mjs')]);
      if(request.signal.aborted)return;
      kit=surface;
-     const host=await createRoom({relay,game:{id:'volt-4wd-wheel',name:'VOLT 4WD'},maxPlayers:1,peer:false,localControllers:false,
+     const host=await createRoom({relay,signal:request.signal,game:{id:'volt-4wd-wheel',name:'VOLT 4WD'},maxPlayers:1,peer:false,localControllers:false,
        fetchImpl:(url,options)=>fetch(url,{...options,signal:AbortSignal.any([request.signal,options.signal]),redirect:'error',referrerPolicy:'no-referrer'})});
      if(request.signal.aborted){host.close();return}
      room=host;attempt=null;

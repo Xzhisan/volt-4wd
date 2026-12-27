@@ -4,7 +4,7 @@
 
 ## 本机运行
 
-在仓库根目录用 Node.js 24 构建，无需安装 npm 包。先把 [Controller+ SDK v0.40.4](https://github.com/controller-plus/sdk/tree/6576f93d770b32155411834ddc157269d927481c) 放在相邻的 `../sdk` 目录（保留 LF）。也可以把下面的路径换成本地 SDK 目录。
+在仓库根目录用 Node.js 24 构建，无需安装 npm 包。先把 [Controller+ SDK v0.41.6](https://github.com/controller-plus/sdk/tree/08ad2c496161f45fec3d245393fb7943b12c342d) 放在相邻的 `../sdk` 目录（保留 LF）。也可以把下面的路径换成本地 SDK 目录。
 
 ```sh
 node tools/wheel/build.mjs ../sdk
@@ -27,5 +27,5 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist/wheel
 ## 联网与退出
 
 - 打开页面或查看说明不会连接配对服务。点「连接手机」才从同一站点加载 `sdk/src/relay-host.mjs`、`sdk/src/surface.mjs` 及其本地依赖。主机指定 `https://controller.plus`，向 `/relay/api/rooms` 发送游戏标识、名称和席位上限 1，再连服务返回的 WebSocket（通常为 `wss://controller.plus/relay/ws`）。不自动选其他中继，不开主机 WebRTC 或本地手柄监听。
-- 此服务可见网络地址、房间和连接信息、玩家昵称、布局和操作。游戏只发当前操作界面，不上传成绩、存档或画面。手机打开的是服务方当前提供的网页，版本由服务方管理。按 [SDK 说明](https://github.com/controller-plus/sdk/blob/6576f93d770b32155411834ddc157269d927481c/docs/shipping.md)，手机网页可按随机标识统计加入、时长和模式等，尊重 GPC 和 DNT。
-- 手机主动离开后可重新扫码。短暂掉线时服务通常保留席位 5 分钟。电脑点「断开连接」或离开页面会关闭房间。连接失败可取消或重试。要完全停用，打开原版 `docs/play/index.html` 或 `dist/volt-4wd.html` 即可。
+- 此服务可见网络地址、房间和连接信息、玩家昵称、布局和操作。游戏只发当前操作界面，不上传成绩、存档或画面。手机打开的是服务方当前提供的网页，版本由服务方管理。按 [SDK 说明](https://github.com/controller-plus/sdk/blob/08ad2c496161f45fec3d245393fb7943b12c342d/docs/shipping.md)，手机网页可按随机标识统计加入、时长和模式等，尊重 GPC 和 DNT。
+- 连接时点「取消」会中止建房请求或关闭正在等待确认的连接，可立即重试。手机主动离开后可重新扫码。短暂掉线时服务通常保留席位 5 分钟。电脑点「断开连接」或离开页面会关闭房间。连接失败可取消或重试。要完全停用，打开原版 `docs/play/index.html` 或 `dist/volt-4wd.html` 即可。
